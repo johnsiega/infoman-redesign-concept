@@ -131,3 +131,17 @@ Style: flat transit-signage pictograms, black `#111` with one green `#0ec20e` ac
 | `public/assets/concept-art/train.svg` | red two-car train seen from above, nose pointing down the line | 1757 |
 
 The train is red (`#d62f3a`, white keyline) at John's request, an exception to the black and green palette.
+
+## Product logos (added 2026-12-11, replacing the drawn pictograms)
+
+Copied unmodified into `public/assets/product-logos/`. Each belongs to its owner.
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `sureway.png` | https://www.infomaninc.com/assets/img/logo/non%20life%20ensurance.png | `a3776dfd2002a73e6e0923b588628dd3a2ffead12165ef1c474c976fd30b2b02` |
+| `slm.jpg` | https://www.infomaninc.com/assets/img/SLMLOGO89.jpg | `e60f3c96ddac7f858bb84a41f299c4e45a88eeb09e44158328ae9e077e85555d` |
+| `rptas.jpg` | https://www.infomaninc.com/assets/img/riseLGU2.jpg | `2d02a4d426b4b764a346c5c2501bac9cd0ffa771b7aaeadd440535636c7e0e1c` |
+| `erp-supply-chain.png` | https://www.infomaninc.com/assets/img/qad_logo.png | `529c7bb91e9250be29752462e7a369281b07f59af9e4800a1cc941113e345cb5` |
+| `flexhr.png` | https://www.infomaninc.com/assets/img/software_customer1/flexhr.png | `ce7651c836dff712d473d9566fb80b4e126142b623b801004059c8680fa06743` |
+| `progress.png` | https://www.infomaninc.com/assets/img/progress_logo.png | `fe53194401e3a648225e574961c0b698f4350eabc9160719cea4e6fcb87d5990` |
+| `data-direct.gif` | https://www.infomaninc.com/assets/img/datadirect_t5.gif | `bc70cf5456e5cae6e064a85ec05bf340f7fe71a87ee215ace4e515a2d0733751` |

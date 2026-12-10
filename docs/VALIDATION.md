@@ -1,6 +1,6 @@
 # Validation
 
-Measured on 2026-12-11 against a local `astro preview` at the base path. The live URL was then loaded in Chromium, Firefox and WebKit: title, noindex, banner and the Contact Us scroll worked, with no console errors or failed requests.
+Measured on 2026-12-11 against a local `astro preview` at the base path. The numbers below are for the version with the map tiles and logos, which had not been checked on the live URL when this was written.
 
 ## Before and after
 
@@ -8,8 +8,8 @@ Measured on 2026-12-11 against a local `astro preview` at the base path. The liv
 
 | | Before | After |
 |---|---|---|
-| Homepage transfer | about 4.8 MB | 175,949 bytes (budget 500,000) |
-| Homepage requests | about 80 | 9 |
+| Homepage transfer | about 4.8 MB | 303,483 bytes on load (budget 500,000) |
+| Homepage requests | about 80 | 10 on load |
 | Console errors | 8 or more on the homepage | 0 |
 | Sideways scroll at 375 px | Contact, Events and Partners (3 of 12 pages checked) | none |
 | Headings and alt text | missing h1 and alt text | one h1, no serious or critical axe issues |
@@ -18,8 +18,9 @@ The two sites are not the same size: the concept is one page, so this compares p
 
 ## Test results
 
-- Unit tests: 29 of 29.
-- Browser tests: 152 of 152, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only.
+- Unit tests: 31 of 31.
+- Browser tests: 159 of 159, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only. Tests answer for the map and Street View hosts themselves.
+- Not in the numbers above: reaching Contact also loads the map library (about 300 KB plus a 150 KB worker, compressed), map tiles and Google Street View.
 
 ## About `robots.txt`
 

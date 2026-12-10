@@ -5,9 +5,12 @@ import Station from '../components/Station.astro';
 import { siteInfo, products, services, clients, jobs } from '../content';
 import { tel } from '../lib/tel';
 import { url } from '../lib/url';
-import mapSvg from '../assets/office-map.svg?raw';
 const groups = [...new Set(jobs.map((j) => j.group))];
 const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(siteInfo.address);
+// Street View of the front door, on Salcedo Street.
+const pano = 'JQOtvnn3jic7lEshlK9ChQ';
+const streetEmbed = `https://www.google.com/maps/embed?pb=!4v1765389600000!6m8!1m7!1s${pano}!2m2!1d14.5559486!2d121.0155191!3f80!4f12!5f0.7820865974627469`;
+const streetLink = `https://www.google.com/maps/@?api=1&map_action=pano&pano=${pano}&heading=80&pitch=10`;
 ---
 <Base title="Information Managers, Inc." description={siteInfo.description}>
   <section class="hero" data-section="hero">
@@ -70,21 +73,30 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompo
 
   <section class="map" data-section="contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
     <div class="map__view">
-      <div class="map__canvas">
-        <svg class="map__svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing State Condominium I on Salcedo Street, Legazpi Village">
-          <g class="map__world">
-            <Fragment set:html={mapSvg} />
+      <div class="map__stage">
+        <div class="map__canvas">
+          <div class="map__tiles"></div>
+          <svg class="map__svg" role="img" aria-label="Map showing State Condominium I on Salcedo Street, Legazpi Village">
+            <polygon class="map__office" />
+            <polyline class="map__route" />
+            <polyline class="map__route map__route--done" />
             <image class="map__train" href={url('/assets/concept-art/train.svg')} width="30" height="86" />
-          </g>
-        </svg>
-        <p class="map__credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+            <text class="map__name" text-anchor="middle">State Condominium I</text>
+          </svg>
+          <p class="map__credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://openfreemap.org">OpenFreeMap</a></p>
+        </div>
       </div>
       <div class="map__info">
         <h2 id="contact-title">Contact Us</h2>
         <p>Thank you for visiting the Information Managers, Inc. website. For all product inquiries or to learn more about INFOMAN solutions, email us at <a href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></p>
+        <iframe class="map__street" data-src={streetEmbed} title="Street View of the front of State Condominium I" tabindex="-1" allowfullscreen></iframe>
         <address>{siteInfo.address}</address>
-        <ul>{siteInfo.phones.map((p) => <li><a class="tap" href={tel(p)}>{p}</a></li>)}</ul>
-        <a class="btn btn--green" href={maps}>Open in Google Maps</a>
+        <ul class="map__phones">{siteInfo.phones.map((p) => <li><a class="tap" href={tel(p)}>{p}</a></li>)}</ul>
+        <div class="actions"><a class="btn btn--green" href={maps}>Open in Google Maps</a><a class="tap" href={streetLink}>Look around in Street View</a></div>
+        <div class="map__legal">
+          <p>Official site: <a href={siteInfo.officialUrl}>infomaninc.com</a></p>
+          <p>Content © Information Managers, Inc. Redesign concept by John Cedrick Siega. Product logos belong to their owners.</p>
+        </div>
       </div>
     </div>
   </section>

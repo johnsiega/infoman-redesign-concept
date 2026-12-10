@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stubOutside, toMapEnd } from './stub';
 import { routes } from './routes';
 
 for (const route of routes) {
@@ -12,3 +13,16 @@ for (const route of routes) {
     expect(problems).toEqual([]);
   });
 }
+
+// The map starts a background worker; a wrong worker address only shows up once Contact is reached.
+test('reaching Contact logs no errors', async ({ page, baseURL }) => {
+  await stubOutside(page, baseURL!);
+  const errors: string[] = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('');
+  await toMapEnd(page);
+  await expect(page.locator('#contact .map__office')).toHaveAttribute('points', /\d/);
+  await page.waitForTimeout(2000);
+  expect(errors).toEqual([]);
+});

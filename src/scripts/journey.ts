@@ -8,8 +8,11 @@ if (journey) {
   const ahead = $<SVGPathElement>('.journey__line .ahead'), done = $<SVGPathElement>('.journey__line .done');
   const stops = [...journey.querySelectorAll<HTMLElement>('.stop')];
   const dotOf = (s: HTMLElement) => s.querySelector('.dot')!.getBoundingClientRect();
-  const map = $('.map'), info = $('.map__info'), mapSvg = $<SVGSVGElement>('.map__svg'), world = $<SVGGElement>('.map__world');
-  const route = $<SVGPathElement>('.map__route'), routeDone = $<SVGPathElement>('.map__route--done'), mapTrain = $<SVGImageElement>('.map__train');
+  const map = $('.map'), stage = $('.map__stage'), canvas = $('.map__canvas'), info = $('.map__info');
+  const wide = () => innerWidth >= 896;
+  // What scrolls past while the map stays put: the whole section beside the details, or just the map's stage above them.
+  const track = () => (wide() ? map : stage);
+  let drawOffice: ((p: number, covered: number) => void) | undefined;
 
   let marks: number[] = [], total = 0, now = 0, goal = 0, from = 0, began = 0, frame = 0, flight = 0;
   let here: HTMLElement | undefined;
@@ -108,33 +111,29 @@ if (journey) {
 
   // Scrolling zooms in on the office while the train drives down Salcedo Street to it.
   function drawMap() {
-    const box = map.getBoundingClientRect();
-    const p = clamp((bar.offsetHeight - box.top) / (box.height - innerHeight));
-    // Centre the office in the part of the map that the contact details don't cover, and zoom no further than it fits.
-    const { clientWidth: w, clientHeight: h } = mapSvg, view = mapSvg.viewBox.baseVal;
-    const scale = Math.max(w / view.width, h / view.height), wide = innerWidth >= 896;
-    const freeW = wide ? w - info.offsetWidth : w, freeH = wide ? h : h - info.offsetHeight;
-    const x = (freeW / 2 - (w - view.width * scale) / 2) / scale, y = (freeH / 2 - (h - view.height * scale) / 2) / scale;
-    const end = clamp(freeH / scale / 300, 1, 1.9);
-    const zoom = 1 + (end - 1) * (1 - (1 - p) ** 2);
-    world.setAttribute('transform', `translate(${x} ${y}) scale(${zoom}) translate(-790 -520)`);
-    const length = route.getTotalLength();
-    // Start where the route enters the picture.
-    const enter = Math.max(0, length - mapSvg.viewBox.baseVal.height * 0.6);
-    const at = enter + (length - enter) * clamp(p / 0.8);
-    const q = route.getPointAtLength(at), a = route.getPointAtLength(at - 20), b = route.getPointAtLength(Math.min(length, at + 20));
-    mapTrain.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90}) translate(-15 -86)`);
-    routeDone.style.strokeDasharray = `${length}`;
-    routeDone.style.strokeDashoffset = `${length - at + 40}`;
+    const box = track().getBoundingClientRect();
+    const p = clamp((bar.offsetHeight - box.top) / (box.height - canvas.offsetHeight));
+    drawOffice?.(p, wide() ? info.offsetWidth : 0);
     map.classList.toggle('arrived', p > 0.6);
   }
+
+  // The map and Street View come from other hosts, so they load only when Contact is near.
+  new IntersectionObserver(async ([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const street = $<HTMLIFrameElement>('.map__street');
+    street.src = street.dataset.src!;
+    const { createOfficeMap } = await import('./map');
+    drawOffice = createOfficeMap(canvas);
+    drawMap();
+  }, { rootMargin: '1200px' }).observe(map);
 
   // In-page links scroll there quickly instead of jumping, so the train is seen travelling.
   const targetY = (hash: string) => {
     if (!hash) return 0;
     const el = document.getElementById(hash.slice(1))!;
-    const top = el.getBoundingClientRect().top + scrollY;
-    return el === map ? top + map.offsetHeight - innerHeight : top - bar.offsetHeight - 24;
+    if (el !== map) return el.getBoundingClientRect().top + scrollY - bar.offsetHeight - 24;
+    return track().getBoundingClientRect().bottom + scrollY - canvas.offsetHeight - bar.offsetHeight;
   };
 
   function stopFlight() {

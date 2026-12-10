@@ -19,7 +19,7 @@ Before the first `npm test`, install the test browsers once: `npx playwright ins
 
 ## Credits
 
-The station pictograms and the train are concept illustrations made with AI help, not Infoman assets. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+The train is a concept illustration made with AI help, not an Infoman asset. The product logos come from infomaninc.com and belong to their owners. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, tiles by [OpenFreeMap](https://openfreemap.org); Street View by Google. Both load only near Contact.
 
 The site animates even when your system asks for reduced motion.
 

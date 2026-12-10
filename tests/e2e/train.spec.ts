@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { stubOutside, toMapEnd } from './stub';
 
 const VIEWPORTS = [{ width: 1280, height: 800 }, { width: 375, height: 812 }];
 
@@ -26,7 +27,7 @@ const card = (page: Page, n: number) => page.locator('.journey .stop .card').nth
 for (const viewport of VIEWPORTS) {
   test.describe(`journey at ${viewport.width} px`, () => {
     test.use({ viewport });
-    test.beforeEach(async ({ page }) => { await page.goto(''); });
+    test.beforeEach(async ({ page, baseURL }) => { await stubOutside(page, baseURL!); await page.goto(''); });
 
     test('is a red train lying along the line', async ({ page }) => {
       const m = await page.locator('.train img').evaluate(async (img: HTMLImageElement) => {
@@ -95,10 +96,7 @@ for (const viewport of VIEWPORTS) {
     });
 
     test('ends on the map with the contact details beside it', async ({ page }) => {
-      await page.evaluate(() => {
-        const m = document.querySelector('.map')!;
-        window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY + m.clientHeight - innerHeight);
-      });
+      await toMapEnd(page);
       await expect(page.locator('.map')).toHaveClass(/arrived/);
       await expect(page.locator('#contact h2')).toBeInViewport();
       await expect(page.locator('.map__train')).toBeInViewport();

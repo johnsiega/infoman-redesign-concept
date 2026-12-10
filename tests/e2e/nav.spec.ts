@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { BASE } from '../../repo.config.mjs';
+import { stubOutside } from './stub';
 
 // One page: every menu item scrolls to a section of Home.
 const EXPECTED_NAV = [BASE, `${BASE}#solutions`, `${BASE}#careers`, `${BASE}#contact`];
@@ -23,7 +24,8 @@ for (const width of [375, 1280]) {
 }
 
 for (const [label, target] of [['Careers', '#careers h2'], ['Contact Us', '#contact h2']]) {
-  test(`${label} scrolls down the line instead of jumping`, async ({ page }) => {
+  test(`${label} scrolls down the line instead of jumping`, async ({ page, baseURL }) => {
+    await stubOutside(page, baseURL!);
     await page.goto('');
     await page.evaluate(() => {
       const seen: number[] = [];

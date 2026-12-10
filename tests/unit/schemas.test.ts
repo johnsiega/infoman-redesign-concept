@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { site, product, job } from '../../src/content/schemas';
 
-const goodProduct = { slug: 'slm', title: 'Lending', productName: 'SLM', summary: 'From their copy.', hasPage: false };
+const goodProduct = { slug: 'slm', title: 'Lending', productName: 'SLM', summary: 'From their copy.', hasPage: false, logo: "a.png" };
 const goodSite = {
   company: 'Information Managers, Inc.',
   description: 'Their meta description.',

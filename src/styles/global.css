@@ -93,7 +93,7 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
 .card h2, .card h3 { text-wrap: balance; }
 .card p { margin-block: .5rem; }
 .card h3 { font: 800 1.5rem/1.15 var(--font-sans); letter-spacing: -.01em; margin: .75rem 0 .25rem; }
-.station__icon { width: 72px; height: 72px; margin-bottom: .75rem; }
+.station__logo { height: 72px; width: auto; max-width: min(100%, 240px); object-fit: contain; object-position: left; margin-bottom: .75rem; }
 .station__num { font: 900 3rem/1 var(--font-display); font-stretch: 62%; color: var(--blue); }
 .station__product { font: 700 .8125rem/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .station__details { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
@@ -109,8 +109,8 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
 .is-live .card { opacity: 0; transform: translateX(120px); }
 .is-live .on .card { transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1); }
 .is-live .on .card, .is-live .card:focus-within { opacity: 1; transform: none; }
-.here .station__icon { animation: pop .6s .3s; }
-@keyframes pop { 40% { transform: scale(1.25) rotate(-6deg); } }
+.here .station__logo { animation: pop .6s .3s; transform-origin: left center; }
+@keyframes pop { 40% { transform: scale(1.15) rotate(-3deg); } }
 
 @media (min-width: 56em) {
   .journey::before { left: 50%; }
@@ -125,36 +125,32 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
   .is-live .stop.on .card, .is-live .stations .stop.on:nth-child(even) .card, .is-live [data-section="clients"].on .card { transform: none; }
 }
 
-/* ---------- Contact: the map takes over the screen ---------- */
-.map__canvas { position: relative; height: 70vh; background: #eef0ee; overflow: hidden; }
-.map__svg { display: block; width: 100%; height: 100%; }
-.map__blocks path { fill: #dfe3df; }
-.map__streets path { fill: none; stroke: #fff; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
-.map__svg text { font: 700 18px var(--font-sans); fill: var(--ink-2); }
-.map__svg .map__name { font-size: 24px; fill: var(--ink); stroke: #fff; stroke-width: 5; paint-order: stroke; }
-.map__office { fill: var(--ink); }
+/* ---------- Contact: the map takes over the screen, and ends the page ---------- */
+.map__stage, .map__canvas .map__tiles { position: relative; }
+.map__canvas { display: none; position: relative; isolation: isolate; overflow: hidden; background: #eef0ee; }
+.map__tiles, .map__svg { position: absolute !important; inset: 0; width: 100%; height: 100%; } /* maplibre's own css sets position: relative */
+.map__svg text { font: 700 20px var(--font-sans); }
+.map__name { fill: var(--ink); stroke: #fff; stroke-width: 5; paint-order: stroke; }
+.map__office { fill: var(--ink); fill-opacity: .88; }
 .map__route { fill: none; stroke: var(--line-ahead); stroke-width: 10; stroke-linejoin: round; }
 .map__route--done { stroke: var(--green); }
-.map__credit { position: absolute; left: .5rem; top: .5rem; background: #fff; padding: .1rem .5rem; font-size: .75rem; }
+.map__credit { position: absolute; left: .5rem; bottom: .5rem; background: #fff; padding: .1rem .5rem; font-size: .75rem; }
 .map__info { background: var(--ground); padding: 1.5rem var(--gutter) 2rem; }
-.map__info h2 { font: 900 clamp(2.5rem, 6vw, 5rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; }
+.map__info h2 { font: 900 clamp(2.5rem, 4.5vw, 4rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; }
 .map__info p { margin-block: .75rem; }
 .map__info address { font-style: normal; font-weight: 600; }
-.map__info ul { margin-block: .5rem 1rem; }
+.map__phones { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block: .25rem .75rem; }
+.map__street { display: none; width: 100%; max-width: 40rem; aspect-ratio: 16 / 9; max-height: 30vh; border: 0; background: #eef0ee; margin-bottom: .75rem; pointer-events: none; /* the page keeps scrolling over it */ }
+.map__legal { border-top: 1px solid var(--rule); margin-top: 1rem; font-size: .8125rem; color: var(--ink-2); }
+.map__legal p { margin-block: .5rem; }
 
-.is-live .map { height: 300vh; }
-.is-live .map__view { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; }
-.is-live .map__canvas { height: 100%; }
-.is-live .map__info { position: absolute; left: 0; right: 0; bottom: 0; max-height: 70%; overflow: auto; transform: translateY(100%); transition: transform .8s cubic-bezier(.23, 1, .32, 1); }
-.is-live .arrived .map__info, .is-live .map__info:focus-within { transform: none; }
+.is-live .map__canvas { display: block; position: sticky; top: 52px; height: 55vh; }
+.is-live .map__stage { height: 190vh; }
+.is-live .map__street { display: block; }
 @media (min-width: 56em) {
-  .is-live .map__info { top: 0; left: auto; width: 40%; max-height: none; padding: 3rem 2.5rem; transform: translateX(100%); }
+  .is-live .map { height: 300vh; }
+  .is-live .map__view { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; }
+  .is-live .map__stage, .is-live .map__canvas { position: relative; top: 0; height: 100%; }
+  .is-live .map__info { position: absolute; top: 0; right: 0; bottom: 0; width: 40%; padding: 1.25rem 2rem; overflow: auto; transform: translateX(100%); transition: transform .8s cubic-bezier(.23, 1, .32, 1); }
+  .is-live .arrived .map__info, .is-live .map__info:focus-within { transform: none; }
 }
-
-/* ---------- Footer ---------- */
-.site-footer { border-top: 6px solid var(--ink); padding-block: 2rem 2.5rem; font-size: .9375rem; }
-.site-footer__grid { display: grid; gap: 1.5rem; }
-@media (min-width: 56em) { .site-footer__grid { grid-template-columns: 1.2fr 1fr 1fr; } }
-.site-footer address { font-style: normal; color: var(--ink-2); }
-.site-footer h2 { font: 700 .8125rem/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem; }
-.site-footer .legal { grid-column: 1 / -1; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 1rem; }

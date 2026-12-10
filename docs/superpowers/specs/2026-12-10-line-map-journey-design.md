@@ -217,6 +217,8 @@ This section replaces §2 (page structure), §3 (the train) and the motion row o
 - **Line:** a transit-map zig-zag. The train starts behind the word "Solutions", comes out as you scroll, and parks on each station's dot until the next one reaches 65% of the screen.
 - **Stations:** the 8 product lines, then What we do?, Who we serve? and Careers. They alternate left and right, without boxes, slide in when the train arrives and blur as they leave.
 - **Contact:** a map fills the screen and zooms in on State Condominium I while the train drives down Salcedo Street. The contact details slide in beside it.
-- **Map:** drawn from OpenStreetMap data into `src/assets/office-map.svg` by `scripts/make-map.py`, with the "© OpenStreetMap contributors" credit.
+- **Map:** MapLibre with OpenFreeMap tiles, credited, with the building and the train's route from `src/assets/office.json` (`scripts/make-map.py`). It cannot be dragged or zoomed, so the page scroll never gets stuck on it. The Contact panel shows Google Street View of the front door. Both load only when Contact is near.
+- **Footer:** none. The Contact panel ends with the official site and the credit.
+- **Station pictures:** each product's logo from infomaninc.com.
 - **Motion setting:** the site animates fully even when the visitor's system asks for reduced motion. John chose this on 2026-12-11, knowing it ignores an accessibility preference.
 - **Without JavaScript:** every section shows, with a straight line and no train.

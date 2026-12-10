@@ -18,6 +18,7 @@ export const product = z.object({
   summary: z.string().min(1).max(200),
   details: z.array(z.string().min(1)).default([]),
   hasPage: z.boolean(),
+  logo: z.string().min(1),
 });
 export const job = z.object({ title: z.string().min(1), group: z.enum(['Sales', 'ERP', 'Application Development', 'Trainee']) });
 export const service = z.object({ title: z.string().min(1), summary: z.string().min(1) });

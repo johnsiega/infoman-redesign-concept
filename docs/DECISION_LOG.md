@@ -101,3 +101,18 @@
 - **Decision:** draw our own SVG from an Overpass extract (about 108 KB of streets and buildings), credited under ODbL. The raw extract is not committed.
 - **Rejected:** an embedded Google map or Street View images (external requests and licensing).
 - **Decided by:** John.
+
+## 2026-12-11: Real map tiles and Google Street View
+
+- **Decision:** MapLibre with OpenFreeMap tiles under our own building, route and train, and Google's Street View embed of the front door in the Contact panel.
+- **Reverses:** "no Google embed or external requests" and the hand-drawn SVG map.
+- **Cost:** a visitor who gets near Contact contacts openfreemap.org and google.com. Nothing outside the site is requested before that.
+- **Rejected:** CARTO tiles, which now need an API key tied to an email address.
+- **Decided by:** John (Street View, a nicer map). The tile provider was Claude's pick.
+
+## 2026-12-11: Product logos on the stations; footer merged into Contact
+
+- **Decision:** the stations show the product logos from infomaninc.com's product pages in place of the drawn pictograms. The footer is gone and its content ends the Contact panel.
+- **Reverses:** the brand-spec rule against reusing the Progress and QAD art.
+- **Note:** Progress, DataDirect and QAD are other companies' trademarks. HRDESK shows the flexHR logo, as their page does.
+- **Decided by:** John.

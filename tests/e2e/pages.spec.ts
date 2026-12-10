@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stubOutside, toMapEnd } from './stub';
 
 const ORDER = ['sureway', 'slm', 'rptas', 'erp-supply-chain', 'hrdesk', 'progress', 'data-direct', 'flexhr'];
 // Hand-copied from their homepage on 2026-12-10, deliberately not imported from the JSON.
@@ -55,17 +56,18 @@ test.describe('Home', () => {
     await expect(hero.getByRole('link', { name: 'See our solutions' })).toHaveAttribute('href', '#solutions');
     await expect(hero.getByRole('link', { name: 'Contact sales' })).toHaveAttribute('href', '#contact');
   });
-  test('every station shows its pictogram, decorative and loaded from concept-art', async ({ page }) => {
-    // Hand-drawn SVG can be served with a 200 and still fail to render, so check it decodes too.
-    const shows = async (selector: string, file: string) => {
+  test('every station shows its product logo, decorative and loaded', async ({ page }) => {
+    // HRDESK's own product page shows the flexHR logo, so both stations use it.
+    const LOGOS = ['sureway.png', 'slm.jpg', 'rptas.jpg', 'erp-supply-chain.png', 'flexhr.png', 'progress.png', 'data-direct.gif', 'flexhr.png'];
+    const shows = async (selector: string, path: string) => {
       const img = page.locator(selector);
       await expect(img).toHaveAttribute('alt', '');
-      await expect(img).toHaveAttribute('src', new RegExp(`/assets/concept-art/${file}\\.svg$`));
+      await expect(img).toHaveAttribute('src', new RegExp(`${path}$`));
       await img.scrollIntoViewIfNeeded(); // station images are lazy
       await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
     };
-    for (const slug of ORDER) await shows(`[data-product="${slug}"] img`, slug);
-    await shows('.train img', 'train');
+    for (let i = 0; i < ORDER.length; i++) await shows(`[data-product="${ORDER[i]}"] img`, `/assets/product-logos/${LOGOS[i]}`);
+    await shows('.train img', '/assets/concept-art/train.svg');
   });
 });
 
@@ -93,15 +95,30 @@ test.describe('Contact', () => {
     await expect(main.locator('a[href^="tel:"]')).toHaveCount(2);
     await expect(main.locator('a[href="mailto:sales@infomaninc.com"]').first()).toHaveCount(1);
   });
-  test('links to the office in Google Maps instead of embedding a map', async ({ page }) => {
+  test('links to the office in Google Maps', async ({ page }) => {
     await expect(page.getByRole('link', { name: /Google Maps/ }))
       .toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
-    await expect(page.locator('iframe')).toHaveCount(0);
   });
-  test('draws the office on its own map and credits OpenStreetMap', async ({ page }) => {
-    await expect(page.locator('#contact svg')).toContainText('State Condominium I');
-    await expect(page.locator('#contact svg')).toContainText('Salcedo Street');
-    await expect(page.getByRole('link', { name: /OpenStreetMap contributors/ })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+  test('shows the office on a map with credits and its Street View', async ({ page, baseURL }) => {
+    await stubOutside(page, baseURL!);
+    await page.goto('');
+    await toMapEnd(page);
+    await expect(page.locator('#contact .map__office')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'OpenStreetMap', exact: true })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
+    const street = page.locator('#contact iframe');
+    await expect(street).toHaveAttribute('src', /^https:\/\/www\.google\.com\/maps\/embed\?pb=.*JQOtvnn3jic7lEshlK9ChQ/);
+    await expect(street).toHaveAttribute('title', /Street View/);
+    await expect(page.getByRole('link', { name: 'Look around in Street View' })).toHaveAttribute('href', /pano=JQOtvnn3jic7lEshlK9ChQ/);
+  });
+  test('the mouse wheel over the map still scrolls the page', async ({ page, baseURL }) => {
+    await stubOutside(page, baseURL!);
+    await page.goto('');
+    await toMapEnd(page);
+    await expect(page.locator('#contact .map__office')).toBeVisible();
+    const before = await page.evaluate(() => scrollY);
+    await page.mouse.move(200, 300);
+    await page.mouse.wheel(0, -400);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(before);
   });
 });
 

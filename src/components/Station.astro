@@ -8,7 +8,7 @@ const { product: p, n } = Astro.props;
 <li class="stop station" data-product={p.slug}>
   <span class="dot" aria-hidden="true"></span>
   <div class="card">
-    <img class="station__icon" src={url(`/assets/concept-art/${p.slug}.svg`)} alt="" width="72" height="72" loading="lazy" />
+    <img class="station__logo" src={url(`/assets/product-logos/${p.logo}`)} alt="" loading="lazy" />
     <span class="station__num">{String(n).padStart(2, '0')}</span>
     <h3>{p.title}</h3>
     <p class="station__product">{p.productName}</p>
