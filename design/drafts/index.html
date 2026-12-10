@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Header directions · Infoman redesign concept (Concept)</title>
+<style>
+  :root { --ink: #1c2733; --muted: #4a5867; --rule: #d5dde6; --ground: #f3f6f9; --action: #005eb8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 1rem/1.55 'Segoe UI', system-ui, sans-serif; color: var(--ink); background: var(--ground); }
+  header { padding: 2rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 90rem; margin-inline: auto; }
+  h1 { margin: 0 0 .25rem; font-size: 1.75rem; }
+  header p { margin: 0; color: var(--muted); max-width: 70ch; }
+  .grid { display: grid; gap: 1.5rem; padding: 1rem clamp(1rem, 4vw, 3rem) 3rem; max-width: 90rem; margin-inline: auto; grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); }
+  article { background: #fff; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+  /* Live preview: each draft runs at 1280 × 800 and is scaled down to fit the card. */
+  .frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--rule); background: #eee; }
+  .frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .body { padding: 1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  .school { font-size: .8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .body p { margin: 0; }
+  ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .9375rem; }
+  .open { margin-top: auto; padding-top: .5rem; }
+  .open a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--action); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Infoman header directions</h1>
+    <p>Five drafts for the hero and header of the Infoman redesign concept, each from a different design school. Every word on them comes from infomaninc.com. Open one to see it full size and watch its animation; reload to replay it.</p>
+  </header>
+  <main class="grid">
+    <article>
+      <div class="frame"><iframe src="01-the-press.html" title="Preview of 01 The Press" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <span class="school">Warm humanist · anchor: Stripe Press</span>
+        <h2>01 The Press</h2>
+        <p>Infoman as a long-standing institution. Their tagline is set like a book title, and the 8 product lines read like chapters.</p>
+        <ul>
+          <li>Cream paper, italic serif display, serif body</li>
+          <li>Motion: a foil sheen passes over the logo once; words ink in; the chapters fade in one by one</li>
+          <li>Infoman green as the single "foil-stamp" colour</li>
+        </ul>
+        <p class="open"><a href="01-the-press.html">Open 01 The Press</a></p>
+      </div>
+    </article>
+    <article>
+      <div class="frame"><iframe src="02-the-line-map.html" title="Preview of 02 The Line Map" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <span class="school">Information architecture · anchor: Vignelli transit signage</span>
+        <h2>02 The Line Map</h2>
+        <p>Their green nav bar becomes a transit sign, and the 8 product lines become stations on one green line. Wayfinding for a company that connects systems.</p>
+        <ul>
+          <li>White, black and one accent (their green); grotesque type</li>
+          <li>Motion: the sign flips into place; the line draws down; the stations flip in like signage</li>
+          <li>Closest to their current look, and the safest to read</li>
+        </ul>
+        <p class="open"><a href="02-the-line-map.html">Open 02 The Line Map</a></p>
+      </div>
+    </article>
+    <article>
+      <div class="frame"><iframe src="03-control-room.html" title="Preview of 03 Control Room" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <span class="school">Modern tool · anchor: Linear</span>
+        <h2>03 Control Room</h2>
+        <p>Infoman as a modern software house. Dark and quiet, with the product lines in a panel like a product screenshot.</p>
+        <ul>
+          <li>Warm near-black, hairline borders, tight sans headline, monospace tags</li>
+          <li>Motion: staggered rise on load; a green spotlight follows the pointer across the panel</li>
+          <li>The logo needs a white plate on dark; a reversed logo would come from Infoman</li>
+        </ul>
+        <p class="open"><a href="03-control-room.html">Open 03 Control Room</a></p>
+      </div>
+    </article>
+    <article>
+      <div class="frame"><iframe src="04-front-page.html" title="Preview of 04 Front Page" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <span class="school">Brutalist · anchor: Bloomberg Businessweek (Turley era)</span>
+        <h2>04 Front Page</h2>
+        <p>Their own logo tagline, "Your Total Solution Provider", blown up like a magazine cover. The loudest and most memorable option.</p>
+        <ul>
+          <li>Black, their green and their blue only; giant condensed grotesque</li>
+          <li>Motion: each word slams in as a hard cut, with a one-frame knock</li>
+          <li>Bold; may be too loud for a conservative B2B audience</li>
+        </ul>
+        <p class="open"><a href="04-front-page.html">Open 04 Front Page</a></p>
+      </div>
+    </article>
+    <article>
+      <div class="frame"><iframe src="05-signal.html" title="Preview of 05 Signal" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="body">
+        <span class="school">Motion / experimental · anchor: Field.io</span>
+        <h2>05 Signal</h2>
+        <p>Eight streams of light, one per product line, flow in and converge on a single point: the "total solution". The headline resolves from thin to bold on its own font axes.</p>
+        <ul>
+          <li>Near-black, generative colour from their green to their blue</li>
+          <li>Motion: continuous particle field that reacts to the pointer, with a Pause button</li>
+          <li>The most striking, and the heaviest to build and run</li>
+        </ul>
+        <p class="open"><a href="05-signal.html">Open 05 Signal</a></p>
+      </div>
+    </article>
+  </main>
+  <script>
+    // Scale each 1280 × 800 preview to its card's width.
+    const fit = () => document.querySelectorAll('.frame').forEach((f) => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1280})`; });
+    addEventListener('resize', fit); fit();
+  </script>
+</body>
+</html>

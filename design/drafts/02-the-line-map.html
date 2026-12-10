@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>02 The Line Map · Infoman header draft (Concept)</title>
+<!-- Draft only: fonts come from Google Fonts here. The real site self-hosts the chosen fonts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" />
+<style>
+  /* Anchor: Vignelli / Swiss transit signage (Information Architecture). The one accent is Infoman green. */
+  :root { --ink: #111111; --gray: #5e5e5e; --ground: #ffffff; --accent: #0ec20e; --rule: #e2e2e2; --sans: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.5 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .grid { max-width: 80rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+
+  .concept { background: var(--ink); color: #fff; font-size: .8125rem; padding-block: .5rem; }
+  .concept p { margin: 0; }
+
+  .masthead { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
+  .masthead img { width: 180px; height: 36px; display: block; }
+  .masthead .route-name { font: 500 .8125rem/1.2 var(--sans); color: var(--gray); text-transform: uppercase; letter-spacing: .08em; text-align: right; }
+  /* The signage bar: their green nav bar, rebuilt as a transit sign with black type. */
+  .sign { background: var(--accent); }
+  .sign ul { display: flex; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+  .sign a { display: flex; align-items: center; min-height: 52px; padding-inline: 1.25rem; font: 700 1.0625rem/1 var(--sans); text-decoration: none; border-right: 2px solid var(--ink); white-space: nowrap; transform-origin: top; animation: flip .35s both; }
+  .sign li:first-child a { border-left: 2px solid var(--ink); }
+  .sign li:nth-child(2) a { animation-delay: .08s; } .sign li:nth-child(3) a { animation-delay: .16s; } .sign li:nth-child(4) a { animation-delay: .24s; }
+  .sign a[aria-current] { background: var(--ink); color: var(--accent); }
+  .sign a:hover { background: #fff; }
+  @keyframes flip { from { transform: rotateX(90deg); } }
+
+  .hero { display: grid; gap: 3rem; padding-block: clamp(3rem, 8vw, 6rem); }
+  @media (min-width: 60em) { .hero { grid-template-columns: 6fr 5fr; } }
+  .big-number { font: 800 clamp(6rem, 18vw, 12rem)/.8 var(--sans); letter-spacing: -.04em; margin: 0; }
+  .big-number + p { font: 500 .8125rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--gray); margin: .75rem 0 2.5rem; }
+  h1 { font: 700 clamp(2.25rem, 5vw, 3.5rem)/1.05 var(--sans); letter-spacing: -.02em; margin: 0 0 1rem; }
+  .lead { font-size: 1.25rem; max-width: 36ch; margin: 0 0 2rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .actions a { display: inline-flex; align-items: center; gap: .75rem; min-height: 48px; padding-inline: 1.25rem; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; }
+  .actions a + a { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .actions a::after { content: '→'; }
+
+  /* Strip map: the eight product lines as stations on one green line. */
+  .map h2 { font: 700 .8125rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 1.5rem; display: flex; align-items: center; gap: .75rem; }
+  .map h2::before { content: 'I'; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 1rem; }
+  .stations { position: relative; list-style: none; margin: 0; padding: 0 0 0 2.75rem; }
+  .stations::before { content: ''; position: absolute; left: .7rem; top: .6rem; bottom: .6rem; width: 10px; background: var(--accent); transform-origin: top; animation: grow 1.2s .3s cubic-bezier(.6, 0, .2, 1) both; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .stations li { position: relative; padding-block: .62rem; border-bottom: 1px solid var(--rule); font-weight: 500; font-size: 1.0625rem; animation: flip .3s both; transform-origin: top; }
+  .stations li::before { content: ''; position: absolute; left: -2.35rem; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); }
+  .stations li:nth-child(1) { animation-delay: .5s; } .stations li:nth-child(2) { animation-delay: .62s; } .stations li:nth-child(3) { animation-delay: .74s; } .stations li:nth-child(4) { animation-delay: .86s; }
+  .stations li:nth-child(5) { animation-delay: .98s; } .stations li:nth-child(6) { animation-delay: 1.1s; } .stations li:nth-child(7) { animation-delay: 1.22s; } .stations li:nth-child(8) { animation-delay: 1.34s; }
+  .stations li.terminus { font-weight: 800; }
+  .stations li.terminus::before { width: 26px; height: 26px; margin-top: -13px; left: -2.6rem; background: var(--ink); border-color: var(--ink); }
+
+  @media (max-width: 47.99em) { .masthead .route-name { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+  <section class="concept" aria-label="Concept notice"><p class="grid">Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p></section>
+  <header>
+    <div class="grid masthead">
+      <a href="#"><img src="../../public/assets/infoman-brand/logo3.png" alt="Information Managers, Inc." width="180" height="36" /></a>
+      <p class="route-name">Progress and QAD<br />software distributor</p>
+    </div>
+    <nav class="sign" aria-label="Main"><ul class="grid"><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Solutions</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact Us</a></li></ul></nav>
+  </header>
+  <main class="grid hero">
+    <div>
+      <p class="big-number" aria-hidden="true">8</p>
+      <p>product lines</p>
+      <h1>Information Managers, Inc.</h1>
+      <p class="lead">Your total solution provider. The Philippines Progress and QAD Software Distributor.</p>
+      <div class="actions"><a href="#">See our solutions</a><a href="#">Contact sales</a></div>
+    </div>
+    <section class="map" aria-labelledby="line">
+      <h2 id="line">What we offer</h2>
+      <ol class="stations">
+        <li>Non-life Insurance</li>
+        <li>Cooperatives and Micro Finance</li>
+        <li>Local Government Unit</li>
+        <li>ERP for Manufacturing</li>
+        <li>Payroll Systems</li>
+        <li>RDBMS and Development</li>
+        <li>Data Connectivity</li>
+        <li>Human Resources Information Systems (HRIS)</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

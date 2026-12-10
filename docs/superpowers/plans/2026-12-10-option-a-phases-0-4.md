@@ -1,5 +1,7 @@
 # Infoman Redesign Concept, Option A (Phases 0–4) Implementation Plan
 
+> **Superseded from Task 6 on** by `docs/superpowers/plans/2026-12-10-option-a-line-map.md` (the Line Map journey design). Tasks 1–5 below are done and committed. Don't execute anything here from Task 6 onwards.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
 > **Project override:** this project uses **inline execution** (superpowers:executing-plans) because every task has a human approval gate.

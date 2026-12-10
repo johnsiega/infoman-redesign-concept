@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>03 Control Room · Infoman header draft (Concept)</title>
+<!-- Draft only: fonts come from Google Fonts here. The real site self-hosts the chosen fonts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+<style>
+  /* Anchor: Linear (Modern Tool). The single accent is Infoman green, on under 5% of pixels. */
+  :root {
+    --ground: #08090a; --s1: #16171c; --s2: #1e1f25; --hair: rgb(255 255 255 / .07);
+    --text: #f7f8f8; --text-2: #a3a9b4; --muted: #8b919c; --accent: #0ec20e; --blue: #005eb8;
+    --sans: 'Inter Tight', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --quint: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text); font: 400 1rem/1.55 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+  .concept { border-bottom: 1px solid var(--hair); color: var(--text-2); font-size: .8125rem; padding-block: .5rem; }
+  .concept p { margin: 0; } .concept a { color: var(--text); }
+
+  header { position: sticky; top: 0; z-index: 2; background: rgb(8 9 10 / .8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--hair); }
+  .bar { display: flex; align-items: center; gap: 2rem; min-height: 4rem; }
+  /* The logo has a near-black tagline, so on dark it sits on a white plate. A reversed logo would be needed from Infoman. */
+  .plate { display: inline-flex; background: #fff; padding: 6px 10px; border-radius: 6px; }
+  .plate img { width: 150px; height: 30px; display: block; }
+  nav { margin-right: auto; }
+  nav ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .75rem; color: var(--text-2); text-decoration: none; font-weight: 500; font-size: .9375rem; transition: color .15s ease-out; }
+  nav a:hover, nav a[aria-current] { color: var(--text); }
+  .cta { display: inline-flex; align-items: center; min-height: 40px; padding-inline: 1rem; border-radius: 6px; background: var(--text); color: var(--ground); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+
+  .hero { position: relative; overflow: hidden; padding-block: clamp(4rem, 10vw, 7rem) 0; }
+  /* Controlled mesh: their green and blue at very low opacity, hero only. */
+  .hero::before { content: ''; position: absolute; inset: -20% -10% auto; height: 70%; background: radial-gradient(40% 60% at 30% 40%, rgb(14 194 14 / .08), transparent 70%), radial-gradient(40% 60% at 70% 30%, rgb(0 94 184 / .10), transparent 70%); pointer-events: none; }
+  .chip { display: inline-flex; gap: .5rem; align-items: center; font: 500 .8125rem/1 var(--mono); color: var(--text-2); border: 1px solid var(--hair); background: var(--s1); padding: .45rem .7rem; border-radius: 999px; animation: rise .45s var(--quint) both; }
+  .chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgb(14 194 14 / .2); }
+  h1 { font: 600 clamp(2.5rem, 6.5vw, 4.75rem)/1.02 var(--sans); letter-spacing: -.03em; margin: 1.5rem 0 1.25rem; max-width: 14ch; animation: rise .6s .08s var(--quint) both; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--text), var(--text-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.1875rem; color: var(--text-2); max-width: 48ch; margin: 0 0 2rem; animation: rise .6s .16s var(--quint) both; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; animation: rise .6s .24s var(--quint) both; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .actions a:first-child { background: var(--accent); color: #04140a; }
+  .actions a + a { border: 1px solid var(--hair); background: var(--s1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+  /* The product panel: eight lines as rows. A spotlight follows the pointer (no autoplay). */
+  .panel { position: relative; margin-top: 4rem; border: 1px solid var(--hair); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--s1); overflow: hidden; animation: rise .8s .35s var(--quint) both; }
+  .panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(320px circle at var(--x, 50%) var(--y, -100%), rgb(14 194 14 / .09), transparent 70%); pointer-events: none; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.25rem; border-bottom: 1px solid var(--hair); font: 500 .8125rem var(--mono); color: var(--muted); }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; }
+  @media (min-width: 48em) { .rows { grid-template-columns: 1fr 1fr; } .rows li:nth-child(odd) { border-right: 1px solid var(--hair); } }
+  .rows li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--hair); animation: rise .5s var(--quint) both; }
+  .rows li span:first-child { font-weight: 500; }
+  .rows code { font: 400 .75rem var(--mono); color: var(--text-2); background: var(--s2); padding: .25rem .5rem; border-radius: 6px; white-space: nowrap; }
+  .rows li:nth-child(1) { animation-delay: .5s; } .rows li:nth-child(2) { animation-delay: .55s; } .rows li:nth-child(3) { animation-delay: .6s; } .rows li:nth-child(4) { animation-delay: .65s; }
+  .rows li:nth-child(5) { animation-delay: .7s; } .rows li:nth-child(6) { animation-delay: .75s; } .rows li:nth-child(7) { animation-delay: .8s; } .rows li:nth-child(8) { animation-delay: .85s; }
+
+  @media (max-width: 47.99em) { nav, .bar .cta { display: none; } .rows code { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <section class="concept" aria-label="Concept notice"><p class="wrap">Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p></section>
+  <header>
+    <div class="wrap bar">
+      <a class="plate" href="#"><img src="../../public/assets/infoman-brand/logo3.png" alt="Information Managers, Inc." width="150" height="30" /></a>
+      <nav aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Solutions</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact Us</a></li></ul></nav>
+      <a class="cta" href="#">Contact sales</a>
+    </div>
+  </header>
+  <main class="hero">
+    <div class="wrap">
+      <span class="chip"><i></i>Progress and QAD software distributor</span>
+      <h1>Your total solution <em>provider.</em></h1>
+      <p class="lead">INFOMAN provides software applications, database, system development and integration tools as well as project services to help clients build, customize and deploy the right IT solutions.</p>
+      <div class="actions"><a href="#">See our solutions</a><a href="#">Contact sales</a></div>
+      <section class="panel" aria-labelledby="offer">
+        <div class="panel-head"><span id="offer">What we offer</span><span>8 product lines</span></div>
+        <ul class="rows">
+          <li><span>Non-life Insurance</span><code>insurance</code></li>
+          <li><span>Cooperatives and Micro Finance</span><code>cooperatives</code></li>
+          <li><span>Local Government Unit</span><code>government</code></li>
+          <li><span>ERP for Manufacturing</span><code>manufacturing</code></li>
+          <li><span>Payroll Systems</span><code>payroll</code></li>
+          <li><span>RDBMS and Development</span><code>database</code></li>
+          <li><span>Data Connectivity</span><code>connectivity</code></li>
+          <li><span>Human Resources Information Systems (HRIS)</span><code>hris</code></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script>
+    const panel = document.querySelector('.panel');
+    panel.addEventListener('pointermove', (e) => {
+      const r = panel.getBoundingClientRect();
+      panel.style.setProperty('--x', `${e.clientX - r.left}px`);
+      panel.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
+  </script>
+</body>
+</html>

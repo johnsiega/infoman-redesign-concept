@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>04 Front Page · Infoman header draft (Concept)</title>
+<!-- Draft only: fonts come from Google Fonts here. The real site self-hosts the chosen fonts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap" />
+<style>
+  /* Anchor: Bloomberg Businessweek, Turley era (Brutalist). The three colours are black, Infoman green and Infoman blue. */
+  :root { --black: #000; --white: #fff; --green: #0ec20e; --blue: #005eb8; --grot: 'Archivo', 'Arial Narrow', sans-serif; --serif: 'Source Serif 4', Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--white); color: var(--black); font: 400 1rem/1.45 var(--grot); }
+  a { color: inherit; }
+  :focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }
+
+  .concept { background: var(--black); color: var(--white); font-size: .8125rem; padding: .5rem 1rem; }
+  .concept p { margin: 0; }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem clamp(1rem, 3vw, 2rem); border-bottom: 6px solid var(--black); }
+  header img { width: 180px; height: 36px; display: block; }
+  nav ul { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .6rem; font: 800 1rem/1 var(--grot); font-stretch: 75%; text-transform: uppercase; text-decoration: none; letter-spacing: .02em; }
+  nav a[aria-current] { background: var(--black); color: var(--green); }
+  nav a:hover { background: var(--green); }
+
+  .cover { position: relative; padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 2rem) 2.5rem; }
+  .issue { display: flex; justify-content: space-between; gap: 1rem; font: italic 400 .875rem/1.3 var(--serif); border-bottom: 1px solid var(--black); padding-bottom: .5rem; margin-bottom: .5rem; }
+  h1 { margin: 0; font: 900 clamp(3.5rem, 15.5vw, 15rem)/.82 var(--grot); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.02em; }
+  h1 span { display: block; width: max-content; max-width: 100%; animation: slam .01s steps(1) both; }
+  h1 .w1 { animation-delay: .15s; }
+  h1 .w2 { animation-delay: .45s; background: var(--green); padding-inline: .05em; margin-left: 8vw; }
+  h1 .w3 { animation-delay: .75s; background: var(--blue); color: var(--white); padding-inline: .05em; }
+  h1 .w4 { animation-delay: 1.05s; margin-left: auto; }
+  /* Jarring cut, not an ease: each word appears all at once, then knocks once. */
+  @keyframes slam { from { visibility: hidden; } }
+  h1 .w2, h1 .w3 { animation: slam .01s steps(1) both, knock .18s steps(2) both; }
+  h1 .w2 { animation-delay: .45s, .45s; } h1 .w3 { animation-delay: .75s, .75s; }
+  @keyframes knock { 0% { transform: translate(-6px, 4px); } 100% { transform: none; } }
+
+  .deck { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  @media (min-width: 56em) { .deck { grid-template-columns: 2fr 3fr; align-items: end; } }
+  .caption { font: italic 400 1.0625rem/1.45 var(--serif); max-width: 40ch; margin: 0; animation: slam .01s 1.35s steps(1) both; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .actions a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 1.1rem; font: 800 1.125rem/1 var(--grot); font-stretch: 75%; text-transform: uppercase; text-decoration: none; background: var(--black); color: var(--white); }
+  .actions a + a { background: var(--green); color: var(--black); }
+  .index { border-top: 6px solid var(--black); padding-top: .5rem; animation: slam .01s 1.5s steps(1) both; }
+  .index h2 { font: 900 1rem/1 var(--grot); font-stretch: 62%; text-transform: uppercase; margin: 0 0 .5rem; }
+  .index ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 1.5rem; }
+  .index li { break-inside: avoid; display: flex; gap: .5rem; font: 700 1rem/1.2 var(--grot); padding-block: .3rem; border-bottom: 1px solid var(--black); }
+  .index li b { font-weight: 900; color: var(--blue); min-width: 1.5rem; }
+  @media (max-width: 40em) { .index ol { columns: 1; } h1 .w2 { margin-left: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+  <section class="concept" aria-label="Concept notice"><p>Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p></section>
+  <header>
+    <a href="#"><img src="../../public/assets/infoman-brand/logo3.png" alt="Information Managers, Inc." width="180" height="36" /></a>
+    <nav aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Solutions</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact Us</a></li></ul></nav>
+  </header>
+  <main class="cover">
+    <div class="issue"><span>Information Managers, Inc.</span><span>Progress and QAD software distributor</span></div>
+    <h1><span class="w1">Your</span><span class="w2">Total</span><span class="w3">Solution</span><span class="w4">Provider.</span></h1>
+    <div class="deck">
+      <div>
+        <p class="caption">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines.</p>
+        <div class="actions"><a href="#">See our solutions</a><a href="#">Contact sales</a></div>
+      </div>
+      <section class="index" aria-labelledby="inside">
+        <h2 id="inside">What we offer</h2>
+        <ol>
+          <li><b>01</b>Non-life Insurance</li><li><b>02</b>Cooperatives and Micro Finance</li>
+          <li><b>03</b>Local Government Unit</li><li><b>04</b>ERP for Manufacturing</li>
+          <li><b>05</b>Payroll Systems</li><li><b>06</b>RDBMS and Development</li>
+          <li><b>07</b>Data Connectivity</li><li><b>08</b>Human Resources Information Systems (HRIS)</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>01 The Press · Infoman header draft (Concept)</title>
+<!-- Draft only: fonts come from Google Fonts here. The real site self-hosts the chosen fonts. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&family=Noto+Sans:wght@500;600&display=swap" />
+<style>
+  /* Anchor: Stripe Press (Warm Humanist). The foil-stamp colour is Infoman green instead of teal or sienna. */
+  :root {
+    --ground: #f1ecde; --ground-2: #e6dcc4; --ink: #1a1a18; --ink-2: #5f5a49; --hair: #c8bea4;
+    --foil: #0a6a0a; --foil-bright: #0ec20e;
+    --serif-display: 'Newsreader', Georgia, serif; --serif: 'Source Serif 4', Georgia, serif; --sans: 'Noto Sans', system-ui, sans-serif;
+    --slow: cubic-bezier(.2, .7, .1, 1);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.65 var(--serif); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foil); outline-offset: 3px; }
+  .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+
+  .concept { background: var(--ground-2); color: var(--ink-2); font: 500 .8125rem/1.5 var(--sans); padding-block: .5rem; border-bottom: 1px solid var(--hair); }
+  .concept a { color: var(--ink); }
+
+  header { border-bottom: 1px solid var(--hair); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.5rem; }
+  .logo { position: relative; display: block; width: 180px; }
+  .logo img { display: block; width: 180px; height: 36px; }
+  /* Foil sheen: a light band passes over the logo once, masked to the logo's own pixels. */
+  .logo::after {
+    content: ''; position: absolute; inset: 0;
+    -webkit-mask: url(../../public/assets/infoman-brand/logo3.png) 0 0 / 100% 100%; mask: url(../../public/assets/infoman-brand/logo3.png) 0 0 / 100% 100%;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 240 / .85) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat;
+    animation: foil 2.4s 1.2s var(--slow) both;
+  }
+  @keyframes foil { to { background-position: 150% 0; } }
+  nav ul { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .75rem; font: 600 .8125rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+  nav a[aria-current] { box-shadow: inset 0 -2px var(--foil); }
+  nav a:hover { color: var(--foil); }
+
+  .hero { display: grid; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 9vw, 7rem); }
+  @media (min-width: 64em) { .hero { grid-template-columns: 7fr 5fr; align-items: start; } }
+  .kicker { font: 600 .8125rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 1.5rem; }
+  h1 { font: italic 400 clamp(2.75rem, 7vw, 5.5rem)/1.02 var(--serif-display); font-optical-sizing: auto; letter-spacing: -.01em; margin: 0 0 2rem; text-wrap: balance; }
+  h1 span { display: inline-block; animation: ink 1.6s var(--slow) both; }
+  h1 span:nth-child(2) { animation-delay: .25s; } h1 span:nth-child(3) { animation-delay: .5s; } h1 span:nth-child(4) { animation-delay: .75s; }
+  @keyframes ink { from { opacity: 0; filter: blur(6px); transform: translateY(.15em); } }
+  .rule { height: 1px; background: var(--ink); transform-origin: left; animation: draw 1.8s .9s var(--slow) both; margin-bottom: 2rem; }
+  @keyframes draw { from { transform: scaleX(0); } }
+  .lead { font-size: 1.375rem; line-height: 1.5; max-width: 34ch; margin: 0 0 1.25rem; animation: fade 1.6s 1.3s both; }
+  .body { color: var(--ink-2); max-width: 56ch; margin: 0 0 2rem; animation: fade 1.6s 1.5s both; }
+  @keyframes fade { from { opacity: 0; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 1.5rem; animation: fade 1.6s 1.7s both; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; font: italic 400 1.25rem var(--serif-display); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .actions a:first-child { color: var(--foil); }
+
+  .contents { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .contents h2 { font: 600 .8125rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 1rem; }
+  .contents ol { list-style: none; margin: 0; padding: 0; counter-reset: ch; }
+  .contents li { counter-increment: ch; display: flex; align-items: baseline; gap: .75rem; padding-block: .55rem; border-bottom: 1px solid var(--hair); opacity: 0; animation: fade 1.2s both; }
+  .contents li::before { content: counter(ch, upper-roman) '.'; font: italic 400 1rem var(--serif-display); color: var(--foil); min-width: 2.5rem; }
+  .contents li::after { content: ''; flex: 1; border-bottom: 1px dotted var(--hair); order: 1; transform: translateY(-.3em); }
+  .contents li span { order: 0; }
+  .contents li:nth-child(1) { animation-delay: 1.9s; } .contents li:nth-child(2) { animation-delay: 2.05s; } .contents li:nth-child(3) { animation-delay: 2.2s; } .contents li:nth-child(4) { animation-delay: 2.35s; }
+  .contents li:nth-child(5) { animation-delay: 2.5s; } .contents li:nth-child(6) { animation-delay: 2.65s; } .contents li:nth-child(7) { animation-delay: 2.8s; } .contents li:nth-child(8) { animation-delay: 2.95s; }
+  .colophon { font: italic 400 .9375rem/1.5 var(--serif); color: var(--ink-2); margin-top: 1rem; }
+
+  @media (max-width: 47.99em) { nav { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; opacity: 1 !important; } }
+</style>
+</head>
+<body>
+  <section class="concept" aria-label="Concept notice"><p class="wrap" style="margin:0">Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p></section>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#"><img src="../../public/assets/infoman-brand/logo3.png" alt="Information Managers, Inc." width="180" height="36" /></a>
+      <nav aria-label="Main"><ul><li><a href="#" aria-current="page">Home</a></li><li><a href="#">Solutions</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact Us</a></li></ul></nav>
+    </div>
+  </header>
+  <main class="wrap hero">
+    <div>
+      <p class="kicker">Information Managers, Inc.</p>
+      <h1><span>Your</span> <span>total</span> <span>solution</span> <span>provider.</span></h1>
+      <div class="rule"></div>
+      <p class="lead">The Philippines Progress and QAD Software Distributor.</p>
+      <p class="body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
+      <div class="actions"><a href="#">See our solutions</a><a href="#">Contact sales</a></div>
+    </div>
+    <aside class="contents" aria-labelledby="contents">
+      <h2 id="contents">What we offer</h2>
+      <ol>
+        <li><span>Non-life Insurance</span></li>
+        <li><span>Cooperatives and Micro Finance</span></li>
+        <li><span>Local Government Unit</span></li>
+        <li><span>ERP for Manufacturing</span></li>
+        <li><span>Payroll Systems</span></li>
+        <li><span>RDBMS and Development</span></li>
+        <li><span>Data Connectivity</span></li>
+        <li><span>Human Resources Information Systems (HRIS)</span></li>
+      </ol>
+    </aside>
+  </main>
+</body>
+</html>
