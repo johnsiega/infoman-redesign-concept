@@ -76,6 +76,7 @@ if (journey) {
   };
 
   function update() {
+    if (!total) return; // the line is not drawn yet; layout() calls this again once it is
     const top = journey!.getBoundingClientRect().top;
     const dots = stops.map(dotOf);
     let index = -1;
@@ -123,16 +124,24 @@ if (journey) {
     observer.disconnect();
     const street = $<HTMLIFrameElement>('.map__street');
     street.src = street.dataset.src!;
-    const { createOfficeMap } = await import('./map');
-    drawOffice = createOfficeMap(canvas);
-    drawMap();
+    try {
+      // The map needs 3D graphics, which some browsers have switched off.
+      if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no WebGL');
+      const { createOfficeMap } = await import('./map');
+      drawOffice = createOfficeMap(canvas);
+      drawMap();
+    } catch (error) {
+      console.warn('Map left out:', error);
+      map.classList.add('no-map'); // Contact reads as an ordinary section, with its link to Google Maps
+      if (flight || location.hash === '#contact') flyTo('#contact');
+    }
   }, { rootMargin: '1200px' }).observe(map);
 
   // In-page links scroll there quickly instead of jumping, so the train is seen travelling.
   const targetY = (hash: string) => {
     if (!hash) return 0;
     const el = document.getElementById(hash.slice(1))!;
-    if (el !== map) return el.getBoundingClientRect().top + scrollY - bar.offsetHeight - 24;
+    if (el !== map || map.classList.contains('no-map')) return el.getBoundingClientRect().top + scrollY - bar.offsetHeight - 24;
     return track().getBoundingClientRect().bottom + scrollY - canvas.offsetHeight - bar.offsetHeight;
   };
 

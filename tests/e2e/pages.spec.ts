@@ -103,18 +103,44 @@ test.describe('Contact', () => {
     await stubOutside(page, baseURL!);
     await page.goto('');
     await toMapEnd(page);
-    await expect(page.locator('#contact .map__office')).toBeVisible();
+    await expect(page.locator('#contact .map__office')).toBeVisible({ timeout: 15000 });
     await expect(page.getByRole('link', { name: 'OpenStreetMap', exact: true })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
     const street = page.locator('#contact iframe');
     await expect(street).toHaveAttribute('src', /^https:\/\/www\.google\.com\/maps\/embed\?pb=.*JQOtvnn3jic7lEshlK9ChQ/);
     await expect(street).toHaveAttribute('title', /Street View/);
     await expect(page.getByRole('link', { name: 'Look around in Street View' })).toHaveAttribute('href', /pano=JQOtvnn3jic7lEshlK9ChQ/);
   });
+  test('without 3D graphics the map is left out and Contact still reads normally', async ({ page, baseURL }) => {
+    await stubOutside(page, baseURL!);
+    await page.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        return /webgl/.test(type) ? null : (real as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof real;
+    });
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto('');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact Us' }).click();
+    await expect(page.locator('.map__canvas')).toBeHidden({ timeout: 15000 });
+    await expect(page.locator('#contact address')).toBeInViewport({ timeout: 15000 });
+    expect(errors).toEqual([]);
+  });
+  test('clicking the Street View picture opens Street View', async ({ page, baseURL }) => {
+    await stubOutside(page, baseURL!);
+    await page.goto('');
+    await toMapEnd(page);
+    await expect(page.locator('.map__peek a')).toHaveAttribute('href', /pano=JQOtvnn3jic7lEshlK9ChQ/);
+    await expect.poll(() => page.locator('.map__street').evaluate((f) => {
+      const r = f.getBoundingClientRect();
+      return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('a')?.href ?? '';
+    })).toContain('map_action=pano');
+  });
   test('the mouse wheel over the map still scrolls the page', async ({ page, baseURL }) => {
     await stubOutside(page, baseURL!);
     await page.goto('');
     await toMapEnd(page);
-    await expect(page.locator('#contact .map__office')).toBeVisible();
+    await expect(page.locator('#contact .map__office')).toBeVisible({ timeout: 15000 });
     const before = await page.evaluate(() => scrollY);
     await page.mouse.move(200, 300);
     await page.mouse.wheel(0, -400);

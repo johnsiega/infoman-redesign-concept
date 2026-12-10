@@ -89,7 +89,11 @@ const streetLink = `https://www.google.com/maps/@?api=1&map_action=pano&pano=${p
       <div class="map__info">
         <h2 id="contact-title">Contact Us</h2>
         <p>Thank you for visiting the Information Managers, Inc. website. For all product inquiries or to learn more about INFOMAN solutions, email us at <a href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></p>
-        <iframe class="map__street" data-src={streetEmbed} title="Street View of the front of State Condominium I" tabindex="-1" allowfullscreen></iframe>
+        <div class="map__peek">
+          <iframe class="map__street" data-src={streetEmbed} title="Street View of the front of State Condominium I" tabindex="-1"></iframe>
+          {/* The picture can't take the pointer (the page must keep scrolling), so a click opens Street View. Keyboard users have the link below. */}
+          <a href={streetLink} tabindex="-1" aria-hidden="true"></a>
+        </div>
         <address>{siteInfo.address}</address>
         <ul class="map__phones">{siteInfo.phones.map((p) => <li><a class="tap" href={tel(p)}>{p}</a></li>)}</ul>
         <div class="actions"><a class="btn btn--green" href={maps}>Open in Google Maps</a><a class="tap" href={streetLink}>Look around in Street View</a></div>

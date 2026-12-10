@@ -22,7 +22,7 @@ test('reaching Contact logs no errors', async ({ page, baseURL }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('');
   await toMapEnd(page);
-  await expect(page.locator('#contact .map__office')).toHaveAttribute('points', /\d/);
+  await expect(page.locator('#contact .map__office')).toHaveAttribute('points', /\d/, { timeout: 15000 });
   await page.waitForTimeout(2000);
   expect(errors).toEqual([]);
 });

@@ -106,7 +106,7 @@
 
 - **Decision:** MapLibre with OpenFreeMap tiles under our own building, route and train, and Google's Street View embed of the front door in the Contact panel.
 - **Reverses:** "no Google embed or external requests" and the hand-drawn SVG map.
-- **Cost:** a visitor who gets near Contact contacts openfreemap.org and google.com. Nothing outside the site is requested before that.
+- **Cost:** a visitor who gets near Contact contacts OpenFreeMap and Google. Nothing outside the site is requested before that.
 - **Rejected:** CARTO tiles, which now need an API key tied to an email address.
 - **Decided by:** John (Street View, a nicer map). The tile provider was Claude's pick.
 

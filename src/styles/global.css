@@ -141,6 +141,8 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
 .map__info address { font-style: normal; font-weight: 600; }
 .map__phones { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-block: .25rem .75rem; }
 .map__street { display: none; width: 100%; max-width: 40rem; aspect-ratio: 16 / 9; max-height: 30vh; border: 0; background: #eef0ee; margin-bottom: .75rem; pointer-events: none; /* the page keeps scrolling over it */ }
+.map__peek { position: relative; }
+.map__peek a { position: absolute; inset: 0; }
 .map__legal { border-top: 1px solid var(--rule); margin-top: 1rem; font-size: .8125rem; color: var(--ink-2); }
 .map__legal p { margin-block: .5rem; }
 
@@ -154,3 +156,8 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
   .is-live .map__info { position: absolute; top: 0; right: 0; bottom: 0; width: 40%; padding: 1.25rem 2rem; overflow: auto; transform: translateX(100%); transition: transform .8s cubic-bezier(.23, 1, .32, 1); }
   .is-live .arrived .map__info, .is-live .map__info:focus-within { transform: none; }
 }
+/* No 3D graphics: no map, so Contact is an ordinary section. */
+.is-live .map.no-map { height: auto; }
+.is-live .map.no-map .map__view { position: static; height: auto; overflow: visible; }
+.is-live .map.no-map .map__stage { display: none; }
+.is-live .map.no-map .map__info { position: static; width: auto; max-width: 48rem; margin-inline: auto; transform: none; overflow: visible; }
