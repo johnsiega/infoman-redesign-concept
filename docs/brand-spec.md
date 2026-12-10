@@ -24,6 +24,8 @@ Rollback:        disable Pages or make the repo private on the same day if Infom
 
 ## 2. Design Read
 
+_Superseded by the Line Map design spec; kept as a record of the navy v0._
+
 ```yaml
 Design Read:
   artifact: four-page corporate marketing site (B2B software distributor)
@@ -48,6 +50,8 @@ Design Read:
 
 ## 3. Positioning (homepage)
 
+_Superseded by the Line Map design spec; kept as a record of the navy v0._
+
 | Question | Answer |
 |---|---|
 | Narrative role | The hero introduces them. The grids that follow are reference material: products, services and clients. The contact band closes. |
@@ -71,6 +75,8 @@ Design Read:
 | **Dials** | Variance 6, motion 3, density 5, assets 5, brand fidelity 6 |
 
 ## 5. Homepage composition (for the v0)
+
+_Superseded by the Line Map design spec; kept as a record of the navy v0._
 
 1. **Concept banner.** This is a narrow navy strip with small text, and it's always first.
 2. **Header.** The logo at 180 × 36 (half its natural size, so it stays sharp on 2× screens) sits left, with the nav right. The header has a 4 px green bottom stripe.

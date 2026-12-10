@@ -35,6 +35,7 @@ Viewports / browsers: automated at 375 and 1280 px in Chromium, Firefox and WebK
 Paths exercised:    navigation, mobile menu (tap, Enter, Escape), train at the start, middle and end of the line, footer and contact links
 Passed:             every automated test; no layout break seen in the visual pass
 Repaired:           none in this pass
+Pre-delivery list:  focus and hover styles present, no scrollIntoView or filler in site code; the red train adds hues outside the palette, at John's request
 Remaining issues:   not yet checked by John in desktop Firefox: Solutions, Careers, Contact; reduced motion not checked by hand
 Evidence:           npm test output, 2026-12-10
 ```
