@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { routes } from './routes';
 
-test('exactly the option A pages are built', () => {
-  expect(routes).toEqual(['', 'careers/', 'contact/']);
+test('the site is a single page', () => {
+  expect(routes).toEqual(['']);
 });
 
 for (const route of routes) {

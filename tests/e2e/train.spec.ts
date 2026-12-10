@@ -1,36 +1,32 @@
 import { test, expect, type Page } from '@playwright/test';
 
-type Where = 'start' | 'middle' | 'end';
+const VIEWPORTS = [{ width: 1280, height: 800 }, { width: 375, height: 812 }];
 
-// Scroll Home to a point on the line, then measure the train and the green trail behind it.
-// The trail is a ::before pseudo-element, so green length is read from its zero-height .trail marker.
-const ride = (page: Page, where: Where) =>
-  page.evaluate(async (where) => {
-    const track = document.querySelector<HTMLElement>('.track')!;
-    const top = track.getBoundingClientRect().top + window.scrollY;
-    const y =
-      where === 'start' ? Math.max(0, top - innerHeight * 0.8)
-      : where === 'middle' ? top + track.offsetHeight / 2 - innerHeight / 2
-      : document.documentElement.scrollHeight;
-    window.scrollTo(0, y);
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-    const t = track.getBoundingClientRect();
-    const trail = document.querySelector('.trail')!.getBoundingClientRect();
-    const train = document.querySelector('.train')!.getBoundingClientRect();
-    return {
-      mid: innerHeight / 2,
-      trainCentre: train.top + train.height / 2,
-      trainBottom: train.bottom,
-      trackBottom: t.bottom,
-      green: Math.max(0, trail.top - t.top),
-    };
-  }, where);
+// Distance from the train's centre to a stop's dot.
+const offDot = (page: Page, n: number) => page.evaluate((n) => {
+  const c = (r: DOMRect) => [r.left + r.width / 2, r.top + r.height / 2];
+  const [tx, ty] = c(document.querySelector('.train')!.getBoundingClientRect());
+  const [dx, dy] = c(document.querySelectorAll('.journey .stop .dot')[n].getBoundingClientRect());
+  return Math.round(Math.hypot(tx - dx, ty - dy));
+}, n);
 
-for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
-  test.describe(`train at ${viewport.width} px`, () => {
+// Scroll so that stop n's top sits at a fraction of the screen height.
+const toStop = (page: Page, n: number, at = 0.45) => page.evaluate(([n, at]) => {
+  const el = document.querySelectorAll('.journey .stop')[n];
+  window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - innerHeight * at);
+}, [n, at]);
+
+const trainOnScreen = (page: Page) => page.locator('.train').evaluate((el) => {
+  const r = el.getBoundingClientRect();
+  return r.top >= 0 && r.bottom <= innerHeight;
+});
+
+const card = (page: Page, n: number) => page.locator('.journey .stop .card').nth(n);
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`journey at ${viewport.width} px`, () => {
     test.use({ viewport });
-    // Reduced motion: positions are final at once. Gliding has its own test below.
-    test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: 'reduce' }); await page.goto(''); });
+    test.beforeEach(async ({ page }) => { await page.goto(''); });
 
     test('is a red train lying along the line', async ({ page }) => {
       const m = await page.locator('.train img').evaluate(async (img: HTMLImageElement) => {
@@ -53,86 +49,78 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
       expect(m.tallness).toBeGreaterThan(2);
     });
 
-    test('waits at the start of the line with no green behind it', async ({ page }) => {
-      const m = await ride(page, 'start');
-      expect(m.green).toBeLessThanOrEqual(1);
-    });
-
-    test('rides on screen through the middle, with green behind and grey ahead', async ({ page }) => {
-      const m = await ride(page, 'middle');
-      expect(m.trainCentre).toBeGreaterThan(0);
-      expect(m.trainCentre).toBeLessThan(m.mid * 2);
-      expect(m.green).toBeGreaterThan(100);
-    });
-
-    test('never leaves the screen on the way down the line', async ({ page }) => {
-      const lost = await page.evaluate(async () => {
-        const track = document.querySelector<HTMLElement>('.track')!;
-        const train = document.querySelector<HTMLElement>('.train')!;
-        const off: string[] = [];
-        for (let y = track.getBoundingClientRect().top + scrollY - innerHeight / 2; ; y += 40) {
-          scrollTo(0, y);
-          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-          const r = train.getBoundingClientRect();
-          if (r.top < 0 || r.bottom > innerHeight) off.push(`${Math.round(scrollY)}: ${Math.round(r.top)}`);
-          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return off;
-        }
+    test('waits hidden behind the word Solutions, then comes out as you scroll', async ({ page }) => {
+      const box = () => page.evaluate(() => {
+        const t = document.querySelector('.train')!.getBoundingClientRect(), w = document.querySelector('#solutions')!.getBoundingClientRect();
+        return { trainTop: t.top - w.top, trainBottom: t.bottom - w.bottom, below: t.top + t.height / 2 - w.bottom };
       });
-      expect(lost).toEqual([]);
+      await expect.poll(async () => (await box()).trainBottom).toBeLessThanOrEqual(0);
+      expect((await box()).trainTop).toBeGreaterThanOrEqual(0);
+      await page.evaluate(() => window.scrollTo(0, document.querySelector('#solutions')!.getBoundingClientRect().top + window.scrollY - innerHeight * 0.1));
+      await expect.poll(async () => (await box()).below).toBeGreaterThan(0);
     });
 
-    test('stops at a station and stays there while the page keeps scrolling a little', async ({ page }) => {
-      const third = page.locator('.station').nth(2);
-      // Gap between the third station's dot and the train's nose.
-      const gap = () => third.evaluate((li) => {
-        const dot = li.getBoundingClientRect().top + parseFloat(getComputedStyle(li, '::before').top);
-        return Math.round(dot - document.querySelector('.train')!.getBoundingClientRect().bottom);
-      });
-      await third.evaluate((li) => window.scrollTo(0, li.getBoundingClientRect().top + window.scrollY - innerHeight * 0.55));
-      await expect(third).toHaveClass(/is-arrived/);
-      await expect.poll(gap).toBe(6);
+    test('parks on a station and stays while the page scrolls a little', async ({ page }) => {
+      await toStop(page, 2);
+      await expect.poll(() => offDot(page, 2)).toBeLessThanOrEqual(3);
       await page.evaluate(() => window.scrollBy(0, 60));
-      await expect(third).toHaveClass(/is-arrived/);
-      await expect.poll(gap).toBe(6);
-      await expect(page.locator('.is-arrived')).toHaveCount(1);
+      await expect.poll(() => offDot(page, 2)).toBeLessThanOrEqual(3);
+      await expect(page.locator('.journey .here')).toHaveCount(1);
     });
 
-    test('parks on screen at the terminus, never past the end of the line', async ({ page }) => {
-      const m = await ride(page, 'end');
-      expect(m.trainBottom).toBeLessThanOrEqual(m.trackBottom + 1);
-      expect(m.trainBottom).toBeGreaterThan(0);
+    test('zig-zags from side to side', async ({ page }) => {
+      const xs = await page.locator('.journey .stop .dot').evaluateAll((d) => d.map((e) => e.getBoundingClientRect().left));
+      expect(Math.abs(xs[0] - xs[1])).toBeGreaterThan(20);
+      expect(Math.abs(xs[0] - xs[2])).toBeLessThanOrEqual(1);
+    });
+
+    test('stays on screen at every station, even below tall ones', async ({ page }) => {
+      const count = await page.locator('.journey .stop').count();
+      expect(count).toBe(11);
+      for (let n = 0; n < count; n++) {
+        for (const at of [0.5, -0.1]) {
+          await toStop(page, n, at);
+          await expect.poll(() => trainOnScreen(page), { message: `stop ${n} at ${at}` }).toBe(true);
+        }
+      }
+    });
+
+    test('shows a station only once the train reaches it, and keeps it', async ({ page }) => {
+      await expect(card(page, 2)).toHaveCSS('opacity', '0');
+      await toStop(page, 2);
+      await expect(card(page, 2)).toHaveCSS('opacity', '1');
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(card(page, 2)).toHaveCSS('opacity', '1');
+      await expect(card(page, 10)).toHaveCSS('opacity', '0');
+    });
+
+    test('ends on the map with the contact details beside it', async ({ page }) => {
+      await page.evaluate(() => {
+        const m = document.querySelector('.map')!;
+        window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY + m.clientHeight - innerHeight);
+      });
+      await expect(page.locator('.map')).toHaveClass(/arrived/);
+      await expect(page.locator('#contact h2')).toBeInViewport();
+      await expect(page.locator('.map__train')).toBeInViewport();
     });
   });
 }
 
-test.describe('station arrival', () => {
-  const detail = (n: number) => `.station:nth-child(${n}) .station__details li`;
+// John's choice (spec §9): the animation also runs for visitors who ask for reduced motion.
+test('animates under reduced motion too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('');
+  await expect(card(page, 7)).toHaveCSS('opacity', '0');
+  await expect(card(page, 7)).not.toHaveCSS('transition-duration', '0s');
+});
 
-  test('glides to the next stop and reveals details on arrival', async ({ page }) => {
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('shows every section and no train', async ({ page }) => {
     await page.goto('');
-    await expect(page.locator('.train')).toHaveCSS('transition-duration', '0.6s');
-    await expect(page.locator(detail(3)).first()).toHaveCSS('opacity', '0');
-    await page.locator('.station').nth(2).evaluate((li) => window.scrollTo(0, li.getBoundingClientRect().top + window.scrollY - innerHeight * 0.55));
-    for (const li of await page.locator(detail(3)).all()) await expect(li).toHaveCSS('opacity', '1');
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator(detail(3)).first()).toHaveCSS('opacity', '1'); // stays once shown
-    await expect(page.locator(detail(8)).first()).toHaveCSS('opacity', '0');
-  });
-
-  test('shows every detail and does not glide under reduced motion', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('');
-    await expect(page.locator('.train')).toHaveCSS('transition-duration', '0s');
-    await expect(page.locator(detail(8)).first()).toHaveCSS('opacity', '1');
-  });
-
-  test.describe('without JavaScript', () => {
-    test.use({ javaScriptEnabled: false });
-    test('shows every detail and keeps the train', async ({ page }) => {
-      await page.goto('');
-      await expect(page.locator('.station__details li')).toHaveCount(28);
-      for (const li of await page.locator('.station__details li').all()) await expect(li).toHaveCSS('opacity', '1');
-      await expect(page.locator('.train')).toHaveCSS('position', 'sticky');
-    });
+    await expect(page.locator('.station__details li')).toHaveCount(28);
+    for (const c of await page.locator('.journey .stop .card').all()) await expect(c).toHaveCSS('opacity', '1');
+    await expect(page.locator('.train')).toBeHidden();
+    await expect(page.locator('#contact address')).toBeVisible();
   });
 });

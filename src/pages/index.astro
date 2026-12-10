@@ -1,61 +1,93 @@
 ---
+// The whole site is one journey (spec §9). Motion lives in src/scripts/journey.ts.
 import Base from '../layouts/Base.astro';
 import Station from '../components/Station.astro';
-import { siteInfo, products, services, clients } from '../content';
+import { siteInfo, products, services, clients, jobs } from '../content';
 import { tel } from '../lib/tel';
 import { url } from '../lib/url';
+import mapSvg from '../assets/office-map.svg?raw';
+const groups = [...new Set(jobs.map((j) => j.group))];
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(siteInfo.address);
 ---
 <Base title="Information Managers, Inc." description={siteInfo.description}>
   <section class="hero" data-section="hero">
-    <div class="container hero__grid">
-      <div>
-        <p class="kicker">Information Managers, Inc.</p>
-        <h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1>
-      </div>
-      <div>
-        <p class="hero__lead">Infoman or Information Managers Inc., is the Philippines Progress and QAD Software Distributor.</p>
-        <p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
-        <div class="actions"><a class="btn btn--primary" href="#offer">See our solutions</a><a class="btn btn--secondary" href="#contact-us">Contact sales</a></div>
+    <div class="hero__in">
+      <div class="container hero__grid">
+        <div>
+          <p class="kicker">Information Managers, Inc.</p>
+          <h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1>
+        </div>
+        <div>
+          <p class="hero__lead">{siteInfo.description}</p>
+          <p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
+          <div class="actions"><a class="btn btn--primary" href="#solutions">See our solutions</a><a class="btn btn--secondary" href="#contact">Contact sales</a></div>
+        </div>
       </div>
     </div>
   </section>
 
   <div class="journey">
-    <div class="track" aria-hidden="true">
-      <div class="trail"></div>
-      <div class="train"><img src={url('/assets/concept-art/train.svg')} alt="" width="36" height="104" /></div>
-    </div>
-    <div class="stops">
-      <section class="stop" data-section="products" aria-labelledby="offer">
-        <p class="kicker">Solutions</p>
-        <h2 id="offer" class="sign-heading sign-heading--green">What we offer?</h2>
-        <ol class="stations">{products.map((p, i) => <Station product={p} n={i + 1} />)}</ol>
-      </section>
+    <svg class="journey__line" aria-hidden="true"><path class="ahead" /><path class="done" /></svg>
+    <div class="train" aria-hidden="true"><img src={url('/assets/concept-art/train.svg')} alt="" width="36" height="104" /></div>
+    <h2 class="journey__title" id="solutions" tabindex="-1">Solutions</h2>
 
-      <section class="stop" data-section="services" aria-labelledby="do">
-        <div class="stop__marker" aria-hidden="true"></div>
-        <h2 id="do" class="sign-heading sign-heading--blue">What we do?</h2>
-        <ul class="branches">{services.map((s) => <li class="branch"><h3>{s.title}</h3><p>{s.summary}</p></li>)}</ul>
-      </section>
+    <section data-section="products" aria-labelledby="solutions">
+      <ol class="stations">{products.map((p, i) => <Station product={p} n={i + 1} />)}</ol>
+    </section>
 
-      <section class="stop" data-section="clients" aria-labelledby="serve">
-        <div class="stop__marker" aria-hidden="true"></div>
-        <h2 id="serve" class="sign-heading sign-heading--green">Who we serve?</h2>
+    <section class="stop" data-section="services" aria-labelledby="do">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <h2 id="do" class="head head--blue">What we do?</h2>
+        {services.map((s) => <><h3>{s.title}</h3><p>{s.summary}</p></>)}
+      </div>
+    </section>
+
+    <section class="stop" data-section="clients" aria-labelledby="serve">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <h2 id="serve" class="head head--green">Who we serve?</h2>
         <ul class="clients">{clients.map((c) => <li data-client>{c.name}</li>)}</ul>
-      </section>
+      </div>
+    </section>
 
-      <section class="stop terminus" data-section="contact" aria-labelledby="contact-us">
-        <div class="stop__marker" aria-hidden="true"></div>
-        <h2 id="contact-us">Contact Us?</h2>
-        <p>To learn more about our products and services, please contact our Sales Team.</p>
-        <dl>
-          {siteInfo.phones.map((p) => <><dt>Phone</dt><dd><a class="tap" href={tel(p)}>{p}</a></dd></>)}
-          <dt>Email</dt><dd><a class="tap" href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></dd>
-        </dl>
-        <a class="btn btn--green" href={url('/contact/')}>Contact sales</a>
-      </section>
-    </div>
+    <section class="stop" data-section="careers" id="careers" tabindex="-1" aria-labelledby="careers-title">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <h2 id="careers-title" class="head head--ink">Careers</h2>
+        <p>Our people are dedicated in designing, developing and delivering software solutions and improvements that positively impacts the way our customers conduct their businesses.</p>
+        <p>If you see yourself thriving in this kind of a work environment, then we may have a spot for you. We currently have job openings for the following positions:</p>
+        {groups.map((g) => (
+          <>
+            <h3 data-group>{g}</h3>
+            <ul>{jobs.filter((j) => j.group === g).map((j) => <li data-job>{j.title}</li>)}</ul>
+          </>
+        ))}
+        <p>For interested applicants, please send your updated resume to <a href={`mailto:${siteInfo.careersEmail}`}>{siteInfo.careersEmail}</a></p>
+      </div>
+    </section>
   </div>
+
+  <section class="map" data-section="contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
+    <div class="map__view">
+      <div class="map__canvas">
+        <svg class="map__svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map showing State Condominium I on Salcedo Street, Legazpi Village">
+          <g class="map__world">
+            <Fragment set:html={mapSvg} />
+            <image class="map__train" href={url('/assets/concept-art/train.svg')} width="30" height="86" />
+          </g>
+        </svg>
+        <p class="map__credit"><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+      </div>
+      <div class="map__info">
+        <h2 id="contact-title">Contact Us</h2>
+        <p>Thank you for visiting the Information Managers, Inc. website. For all product inquiries or to learn more about INFOMAN solutions, email us at <a href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></p>
+        <address>{siteInfo.address}</address>
+        <ul>{siteInfo.phones.map((p) => <li><a class="tap" href={tel(p)}>{p}</a></li>)}</ul>
+        <a class="btn btn--green" href={maps}>Open in Google Maps</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <script>

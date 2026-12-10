@@ -206,3 +206,17 @@ Copied from each product page. Payroll Systems has none: `hrdesk.php` shows flex
 - Any scroll-linked CSS (`animation-timeline`): it isn't needed.
 - A dark mode.
 - Contact forms.
+
+## 9. One-page journey (2026-12-11, approved by John from `design/drafts/line-map/journey-preview.html`)
+
+This section replaces §2 (page structure), §3 (the train) and the motion row of §4 wherever they differ.
+
+- **One page.** Careers and Contact are sections of Home; their separate pages are removed. The menu links scroll to them.
+- **Menu:** a sticky bar with all four links at every width. Clicking one scrolls there over about 1.3 s, so the train is seen travelling.
+- **Hero:** left-aligned and staggered as before. It blurs as you scroll past.
+- **Line:** a transit-map zig-zag. The train starts behind the word "Solutions", comes out as you scroll, and parks on each station's dot until the next one reaches 65% of the screen.
+- **Stations:** the 8 product lines, then What we do?, Who we serve? and Careers. They alternate left and right, without boxes, slide in when the train arrives and blur as they leave.
+- **Contact:** a map fills the screen and zooms in on State Condominium I while the train drives down Salcedo Street. The contact details slide in beside it.
+- **Map:** drawn from OpenStreetMap data into `src/assets/office-map.svg` by `scripts/make-map.py`, with the "© OpenStreetMap contributors" credit.
+- **Motion setting:** the site animates fully even when the visitor's system asks for reduced motion. John chose this on 2026-12-11, knowing it ignores an accessibility preference.
+- **Without JavaScript:** every section shows, with a straight line and no train.

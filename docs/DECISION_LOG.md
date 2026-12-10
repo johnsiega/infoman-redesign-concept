@@ -82,3 +82,22 @@
 - **Why:** the stops show the product details as a visitor reaches them. The page scroll is never locked.
 - **Kept out:** third-party company logos (no permission to use them).
 - **Decided by:** John.
+
+## 2026-12-11: One-page journey
+
+- **Decision:** merge Careers and Contact into Home as stations on a zig-zag line, ending on a zoom-in map (spec §9).
+- **Replaces:** the three-page site and the earlier train designs.
+- **Decided by:** John, from a preview.
+
+## 2026-12-11: Animate even when reduced motion is requested
+
+- **Decision:** remove the `prefers-reduced-motion` override.
+- **Why:** John wants every visitor to see the animation.
+- **Cost:** people who turn animation off can find it uncomfortable. A gentle version was recommended and declined.
+- **Decided by:** John.
+
+## 2026-12-11: Map from OpenStreetMap
+
+- **Decision:** draw our own SVG from an Overpass extract (about 108 KB of streets and buildings), credited under ODbL. The raw extract is not committed.
+- **Rejected:** an embedded Google map or Street View images (external requests and licensing).
+- **Decided by:** John.

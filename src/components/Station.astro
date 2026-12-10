@@ -1,15 +1,18 @@
 ---
-// One stop on the line. Used by Home.
+// One product stop on the line.
 import type { Product } from '../content/schemas';
 import { url } from '../lib/url';
 interface Props { product: Product; n: number }
 const { product: p, n } = Astro.props;
 ---
-<li class="station" data-product={p.slug}>
-  <img class="station__icon" src={url(`/assets/concept-art/${p.slug}.svg`)} alt="" width="72" height="72" loading="lazy" />
-  <span class="station__num">{String(n).padStart(2, '0')}</span>
-  <h3>{p.title}</h3>
-  <p class="station__product">{p.productName}</p>
-  <p class="station__summary">{p.summary}</p>
-  {p.details.length > 0 && <ul class="station__details">{p.details.map((d, i) => <li style={`--i:${i}`}>{d}</li>)}</ul>}
+<li class="stop station" data-product={p.slug}>
+  <span class="dot" aria-hidden="true"></span>
+  <div class="card">
+    <img class="station__icon" src={url(`/assets/concept-art/${p.slug}.svg`)} alt="" width="72" height="72" loading="lazy" />
+    <span class="station__num">{String(n).padStart(2, '0')}</span>
+    <h3>{p.title}</h3>
+    <p class="station__product">{p.productName}</p>
+    <p class="station__summary">{p.summary}</p>
+    {p.details.length > 0 && <ul class="station__details">{p.details.map((d) => <li>{d}</li>)}</ul>}
+  </div>
 </li>

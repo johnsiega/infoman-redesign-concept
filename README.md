@@ -2,7 +2,7 @@
 
 > Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: [infomaninc.com](https://www.infomaninc.com)
 
-A concept and portfolio piece: three pages (Home with the Solutions line, Careers and Contact) that redesign infomaninc.com as a "Line Map" journey. Names, copy and the logo belong to Information Managers, Inc.
+A concept and portfolio piece: one page that redesigns infomaninc.com as a "Line Map" journey. A train runs down the line past the solutions, services, clients and careers, and ends on a map of the office. Names, copy and the logo belong to Information Managers, Inc.
 
 - Live URL (once deployed): <https://johnsiega.github.io/infoman-redesign-concept/>
 - Official site: <https://www.infomaninc.com>
@@ -19,7 +19,9 @@ Before the first `npm test`, install the test browsers once: `npx playwright ins
 
 ## Credits
 
-The station pictograms and the train are AI-generated concept illustrations, not Infoman assets.
+The station pictograms and the train are concept illustrations made with AI help, not Infoman assets. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
+The site animates even when your system asks for reduced motion.
 
 ## Take-down
 

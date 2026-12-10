@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Journey preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Hanken+Grotesk:wght@400..800&display=swap">
+<style>
+/* Line Map journey: full mockup stylesheet (design reference for the Astro build).
+   Base: 02 The Line Map (Vignelli signage). Pop: 04 Front Page hero (green and blue blocks), toned down.
+   Spec: docs/superpowers/specs/2026-12-10-line-map-journey-design.md */
+
+:root {
+  --ink: #111111;
+  --ink-2: #5e5e5e;
+  --rule: #e2e2e2;
+  --line-ahead: #cfcfcf;
+  --ground: #ffffff;
+  --green: #0ec20e;           /* carries black text only */
+  --blue: #005eb8;            /* carries white text; links */
+  --blue-strong: #004a91;
+
+  --font-display: 'Archivo', 'Arial Narrow', sans-serif;
+  --font-sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+
+  --container: 76rem;
+  --gutter: 1rem;
+  --track-w: 48px;
+  --line-w: 8px;
+  --dot: 18px;
+  --train: 36px;
+  --tap: 44px;
+}
+@media (min-width: 48em) {
+  :root { --gutter: 2rem; --track-w: 88px; --line-w: 10px; --dot: 22px; --train: 52px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-sans); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { color: var(--blue-strong); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+p { text-wrap: pretty; max-width: 62ch; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.tap { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+.skip-link { position: absolute; left: .5rem; top: -100px; z-index: 10; background: #fff; color: var(--ink); padding: .75rem 1rem; }
+.skip-link:focus { top: .5rem; }
+.placeholder { display: grid; place-items: center; border: 2px dashed var(--ink-2); color: var(--ink-2); font: 600 .75rem/1.2 var(--font-sans); text-align: center; background: #fff; }
+
+/* ---------- Concept banner (safeguard) ---------- */
+.concept-banner { background: var(--ink); color: #fff; font-size: .8125rem; line-height: 1.5; }
+.concept-banner p { max-width: none; padding-block: .5rem; }
+.concept-banner a { color: #fff; }
+
+/* ---------- Header: masthead + signage bar ---------- */
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+.brand { display: inline-flex; align-items: center; min-height: var(--tap); }
+.brand img { width: 180px; height: 36px; }
+.masthead__tag { font: 600 .8125rem/1.25 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); text-align: right; }
+.menu-toggle { min-height: var(--tap); padding-inline: 1rem; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 700 1rem var(--font-sans); cursor: pointer; }
+.menu-toggle[aria-expanded='true'] { background: var(--ink); color: var(--green); }
+
+.sign { background: var(--green); border-block: 2px solid var(--ink); }
+.sign ul { display: flex; }
+.sign a { display: flex; align-items: center; min-height: 52px; padding-inline: 1.25rem; color: var(--ink); font: 700 1.0625rem/1 var(--font-sans); text-decoration: none; border-right: 2px solid var(--ink); transform-origin: top; animation: flip .35s both; }
+.sign li:first-child a { border-left: 2px solid var(--ink); }
+.sign li:nth-child(2) a { animation-delay: .08s; } .sign li:nth-child(3) a { animation-delay: .16s; } .sign li:nth-child(4) a { animation-delay: .24s; }
+.sign a:hover { background: #fff; color: var(--ink); }
+.sign a[aria-current='page'] { background: var(--ink); color: var(--green); }
+@keyframes flip { from { transform: rotateX(90deg); } }
+
+@media (max-width: 47.99em) {
+  .masthead__tag { display: none; }
+  .sign:not(.is-open) { display: none; }
+  .sign ul { flex-direction: column; padding-inline: 0; }
+  .sign a { border-right: 0; border-left: 0 !important; border-bottom: 2px solid var(--ink); padding-inline: var(--gutter); }
+  .sign li:last-child a { border-bottom: 0; }
+}
+@media (min-width: 48em) { .menu-toggle { display: none; } }
+
+/* ---------- Home hero: Front Page cover, toned down ---------- */
+.hero { padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); border-bottom: 6px solid var(--ink); }
+.hero__grid { display: grid; gap: 2rem; }
+@media (min-width: 64em) { .hero__grid { grid-template-columns: 7fr 5fr; align-items: end; gap: 3rem; } }
+.kicker { font: 600 .8125rem/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 1rem; }
+.cover { font: 900 clamp(2.75rem, 9vw, 7rem)/.86 var(--font-display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -.01em; }
+.cover span { display: block; width: max-content; max-width: 100%; animation: slam .01s both; }
+.cover .block { padding-inline: .06em; }
+.cover .block--green { background: var(--green); color: var(--ink); margin-left: .6em; }
+.cover .block--blue { background: var(--blue); color: #fff; }
+.cover span:nth-child(1) { animation-delay: .1s; }
+.cover span:nth-child(2) { animation: slam .01s .35s both, knock .18s .35s steps(2) both; }
+.cover span:nth-child(3) { animation: slam .01s .6s both, knock .18s .6s steps(2) both; }
+.cover span:nth-child(4) { animation-delay: .85s; }
+@keyframes slam { from { visibility: hidden; } }
+@keyframes knock { 0% { transform: translate(-5px, 3px); } 100% { transform: none; } }
+.hero__lead { font-size: 1.25rem; line-height: 1.45; font-weight: 500; margin-bottom: 1rem; }
+.hero__body { color: var(--ink-2); margin-bottom: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .75rem; min-height: 48px; padding-inline: 1.25rem; font: 700 1rem var(--font-sans); text-decoration: none; border: 2px solid var(--ink); }
+.btn::after { content: '\2192'; }
+.btn--primary { background: var(--ink); color: #fff; }
+.btn--primary:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn--secondary { background: #fff; color: var(--ink); }
+.btn--secondary:hover { background: var(--green); color: var(--ink); }
+.btn--green { background: var(--green); border-color: var(--green); color: var(--ink); }
+.btn--green:hover { background: #fff; color: var(--ink); }
+
+/* ---------- The journey: track column + stops column ---------- */
+.journey { display: grid; grid-template-columns: var(--track-w) minmax(0, 1fr); max-width: var(--container); margin-inline: auto; padding-right: var(--gutter); }
+/* overflow: clip hides the trail outside the track without breaking position: sticky (overflow: hidden would). */
+.track { position: relative; overflow: clip; }
+.track::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: var(--line-w); margin-left: calc(var(--line-w) / -2); background: var(--line-ahead); }
+.track::after { content: ''; position: absolute; left: 50%; bottom: 0; width: calc(var(--dot) * 1.6); height: 8px; margin-left: calc(var(--dot) * -.8); background: var(--ink); z-index: 3; } /* buffer stop */
+/* The trail: a zero-height sticky marker with a long green bar above it. It rides with the train. */
+.trail { position: sticky; top: 50vh; height: 0; z-index: 1; }
+.trail::before { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--line-w); margin-left: calc(var(--line-w) / -2); height: 400vh; background: var(--green); }
+.train { position: sticky; top: calc(50vh - var(--train) / 2); width: var(--train); height: var(--train); margin-inline: auto; z-index: 3; }
+.train img, .train .placeholder { width: 100%; height: 100%; }
+.journey--static .trail, .journey--static .train { display: none; }
+.journey--static .track::before { background: var(--green); }
+
+.stop { padding-block: 0 3rem; }
+.sign-heading { display: block; padding: .6rem 1rem; font: 800 clamp(1.375rem, 3vw, 1.875rem)/1.15 var(--font-sans); letter-spacing: -.01em; }
+.sign-heading--green { background: var(--green); color: var(--ink); }
+.sign-heading--blue { background: var(--blue); color: #fff; }
+.sign-heading--black { background: var(--ink); color: #fff; }
+.stop__intro { color: var(--ink-2); padding: 1.25rem 0 0; }
+
+/* Stations and their dots (dots sit on the line in the track column, above the trail, below the train). */
+.station, .branch, .stop__marker { position: relative; }
+.station::before, .stop__marker::before {
+  content: ''; position: absolute; top: 2.6rem; left: calc(var(--track-w) / -2 - var(--dot) / 2);
+  width: var(--dot); height: var(--dot); border-radius: 50%; background: #fff; border: 4px solid var(--ink); z-index: 2;
+}
+.station { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1.25rem; padding-block: 2.25rem; border-bottom: 1px solid var(--rule); }
+.station__icon { width: 56px; height: 56px; grid-row: span 4; }
+.station__num { font: 900 1.5rem/1 var(--font-display); font-stretch: 62%; color: var(--blue); }
+.station h3 { font: 800 clamp(1.25rem, 2.4vw, 1.625rem)/1.15 var(--font-sans); letter-spacing: -.01em; }
+.station__product { font: 700 .8125rem/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.station__summary { margin-top: .25rem; }
+@media (min-width: 48em) {
+  .station { grid-template-columns: 72px 3.5rem minmax(0, 1fr); padding-block: 3rem; }
+  .station__icon { width: 72px; height: 72px; grid-row: span 3; }
+  .station__num { font-size: 2.75rem; grid-row: span 3; }
+}
+
+/* Interchange: bigger marker, the 4 services branch from it. */
+.stop__marker { height: 0; }
+.stop__marker::before { top: 1.2rem; width: calc(var(--dot) * 1.5); height: calc(var(--dot) * 1.5); left: calc(var(--track-w) / -2 - var(--dot) * .75); background: var(--ink); }
+.branches { display: grid; gap: 0 2rem; padding-top: .5rem; }
+@media (min-width: 48em) { .branches { grid-template-columns: 1fr 1fr; } }
+.branch { padding: 1.25rem 0 1.25rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.branch::before { content: ''; position: absolute; left: 0; top: 1.6rem; width: 6px; height: 1.4rem; background: var(--blue); }
+.branch h3 { font: 800 1.25rem/1.2 var(--font-sans); margin-bottom: .35rem; }
+
+/* Who we serve */
+.clients { display: grid; padding-top: .5rem; }
+@media (min-width: 48em) { .clients { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+.clients li { padding-block: .9rem; border-bottom: 1px solid var(--rule); font-weight: 700; font-size: 1.125rem; }
+
+/* Terminus */
+.terminus .stop__marker { margin-left: -1.25rem; } /* cancel the block padding so the dot stays on the line */
+.terminus { background: var(--ink); color: #fff; padding: 2rem 1.25rem 2.5rem; }
+.terminus h2 { font: 900 clamp(2.25rem, 6vw, 4rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; color: var(--green); margin-bottom: 1rem; }
+.terminus p { color: #d6d6d6; margin-bottom: 1.5rem; }
+.terminus dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1.25rem; margin: 0 0 1.75rem; }
+.terminus dt { color: #bdbdbd; font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; align-self: center; }
+.terminus dd { margin: 0; }
+.terminus dd a { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.terminus dd a:hover { color: var(--green); text-decoration: underline; }
+
+/* ---------- Inner pages ---------- */
+.page-head { padding-block: clamp(2rem, 5vw, 3.5rem) 2rem; border-bottom: 6px solid var(--ink); }
+.page-title { font: 900 clamp(2.75rem, 8vw, 5.5rem)/.88 var(--font-display); font-stretch: 62%; text-transform: uppercase; margin-bottom: 1.25rem; }
+.page-title .block--green { background: var(--green); padding-inline: .06em; }
+.page-head p { font-size: 1.1875rem; }
+.page-body { padding-block: 2.5rem 4rem; }
+
+.groups { display: grid; gap: 2.5rem; }
+@media (min-width: 56em) { .groups { grid-template-columns: 1fr 1fr; } }
+.group ul { padding-top: .5rem; }
+.group li { padding-block: .85rem; border-bottom: 1px solid var(--rule); font-weight: 600; font-size: 1.125rem; }
+.apply { margin-top: 2.5rem; border: 2px solid var(--ink); padding: 1.5rem; display: grid; gap: .75rem; }
+.apply a { font-weight: 700; font-size: 1.25rem; }
+
+.contact-grid { display: grid; gap: 2rem; }
+@media (min-width: 56em) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-card { border-top: 6px solid var(--green); padding-top: 1rem; }
+.contact-card h2 { font: 800 1.25rem/1.2 var(--font-sans); margin-bottom: .75rem; }
+.contact-card address { font-style: normal; font-size: 1.125rem; line-height: 1.55; margin-bottom: 1rem; }
+.contact-card ul li { border-bottom: 1px solid var(--rule); }
+.contact-card ul a { font-weight: 700; font-size: 1.125rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 6px solid var(--ink); padding-block: 2rem 2.5rem; font-size: .9375rem; }
+.site-footer__grid { display: grid; gap: 1.5rem; }
+@media (min-width: 56em) { .site-footer__grid { grid-template-columns: 1.2fr 1fr 1fr; } }
+.site-footer address { font-style: normal; color: var(--ink-2); }
+.site-footer h2 { font: 700 .8125rem/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem; }
+.site-footer .legal { grid-column: 1 / -1; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+
+
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+.bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: center; background: var(--green); border-block: 2px solid var(--ink); height: 52px; }
+.bar a { color: var(--ink); font-weight: 700; text-decoration: none; padding: .7rem clamp(.5rem, 3vw, 1.5rem); }
+.bar a:hover { background: var(--ink); color: #fff; }
+.hero { padding: 0; border: 0; height: 165vh; }
+.hero__in { position: sticky; top: 52px; min-height: calc(100vh - 52px); display: flex; align-items: center; }
+.hero__in .container { width: 100%; }
+.hero .cover { font-size: min(13vw, 18vh); }
+@media (max-width: 63.99em) { .hero { height: auto; } .hero__in { position: static; padding-block: 3rem; } .hero .cover { font-size: 17vw; } }
+.title { position: relative; z-index: 6; width: max-content; margin: 0 0 0 8px; padding: 2.5rem 0; background: #fff; font: 900 clamp(3.5rem, 12vw, 9rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; scroll-margin-top: 60px; }
+@media (min-width: 56em) { .title { margin-left: 56%; transform: translateX(-50%); padding: 1rem .5rem; } }
+
+.way { position: relative; max-width: 78rem; margin: 0 auto; overflow-x: clip; }
+.way > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.way path { fill: none; stroke-width: 10; stroke-linejoin: round; }
+.ahead { stroke: var(--line-ahead); }
+.done { stroke: var(--green); }
+.train { position: absolute; left: 0; top: 0; width: 36px; height: 104px; z-index: 5; will-change: transform; }
+.stops { list-style: none; margin: 0; padding: 30vh 0 0; }
+.stop { position: relative; min-height: 28rem; padding: 0 1rem 4rem 76px; }
+.dot { position: absolute; left: 24px; top: 40px; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); z-index: 2; }
+.stop:nth-child(even) .dot { left: 48px; }
+.here .dot { background: var(--green); }
+.card { opacity: 0; transform: translateX(120px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.23,1,.32,1); }
+.on .card { opacity: 1; transform: none; }
+.card img { margin-bottom: .75rem; }
+.here .card img { animation: pop .6s .3s; }
+@keyframes pop { 40% { transform: scale(1.25) rotate(-6deg); } }
+.num { font: 900 3rem/1 var(--font-display); font-stretch: 62%; color: var(--blue); }
+.card h3 { font: 800 1.5rem/1.15 var(--font-sans); margin: .75rem 0 .25rem; text-wrap: balance; }
+.card p { margin-block: .5rem; text-wrap: pretty; }
+.card ul { list-style: none; padding: 0; }
+.prod { font-weight: 700; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.chips li { border: 1px solid var(--ink); padding: .25rem .6rem; font-size: .875rem; font-weight: 600; }
+.head { font: 900 clamp(2.5rem, 5vw, 4rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; box-shadow: inset 0 -.22em var(--green); display: inline-block; }
+.head--blue { box-shadow: inset 0 -.12em var(--blue); }
+.head--ink { box-shadow: inset 0 -.12em var(--ink); }
+.names li { font-weight: 700; font-size: 1.25rem; padding-block: .35rem; }
+@media (min-width: 56em) {
+  .stop { padding: 0 3rem 5rem; }
+  .card { width: 40%; transform: translateX(-160px); }
+  .stop .dot { left: 56%; }
+  .stop:nth-child(even) .dot { left: 44%; }
+  .stop:nth-child(even) .card { margin-left: auto; transform: translateX(160px); }
+  .stop.on .card { transform: none; }
+}
+
+.map { position: relative; height: 300vh; scroll-margin-top: -60vh; }
+.map__view { position: sticky; top: 52px; height: calc(100vh - 52px); overflow: hidden; background: #eef0ee; }
+.map__view > svg { width: 100%; height: 100%; }
+.streets path { stroke: #fff; stroke-width: 26; fill: none; }
+.blocks rect { fill: #dfe3df; }
+.office { fill: var(--ink); }
+.route { fill: none; stroke: var(--line-ahead); stroke-width: 10; stroke-linejoin: round; }
+.route--done { stroke: var(--green); }
+.map text { font: 700 18px var(--font-sans); fill: var(--ink-2); }
+.info { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; padding: 1rem 1.25rem 1.5rem; transform: translateY(100%); transition: transform .8s cubic-bezier(.23,1,.32,1); }
+.arrived .info { transform: none; }
+.info h2 { font: 900 clamp(2.5rem, 6vw, 5rem)/.9 var(--font-display); font-stretch: 62%; text-transform: uppercase; }
+.info address { font-style: normal; margin: .75rem 0; font-weight: 600; }
+.info ul { list-style: none; padding: 0; margin: 0 0 .75rem; }
+.info p { margin-block: .5rem; }
+.photo { display: none; border: 2px dashed var(--ink-2); color: var(--ink-2); aspect-ratio: 16 / 9; place-items: center; text-align: center; padding: 1rem; margin-block: 1rem; }
+.note { position: absolute; top: .75rem; left: .75rem; background: var(--ink); color: #fff; padding: .35rem .6rem; font-size: .8125rem; font-weight: 700; }
+@media (min-width: 56em) {
+  .info { top: 0; left: auto; width: 40%; padding: 3rem 2.5rem; overflow: auto; transform: translateX(100%); }
+  .photo { display: grid; }
+}
+</style></head><body>
+<header class="site-header"><div class="container masthead"><img src="../../../public/assets/infoman-brand/logo3.png" alt="Information Managers, Inc." width="180" height="36"><p class="masthead__tag">Progress and QAD<br>software distributor</p></div></header>
+<nav class="bar"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#careers">Careers</a><a href="#contact">Contact Us</a></nav>
+<section class="hero" id="home"><div class="hero__in"><div class="container hero__grid">
+<div><p class="kicker">Information Managers, Inc.</p>
+<h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1></div>
+<div><p class="hero__lead">Infoman or Information Managers Inc., is the Philippines Progress and QAD Software Distributor.</p>
+<p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
+<div class="actions"><a class="btn btn--primary" href="#solutions">See our solutions</a><a class="btn btn--secondary" href="#contact">Contact sales</a></div></div>
+</div></div></section>
+<div class="way"><svg aria-hidden="true"><path class="ahead"/><path class="done"/></svg>
+<img class="train" src="../../../public/assets/concept-art/train.svg" alt="" width="36" height="104">
+<h2 class="title" id="solutions">Solutions</h2>
+<ol class="stops"><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/sureway.svg" alt="" width="72" height="72"><span class="num">01</span><h3>Non-life Insurance</h3><p class="prod">Sureway11</p><p>Sureway11 is an integrated non-life insurance software application designed and developed based on the local non-life insurance environment.</p><ul class="chips"><li>BIR and IC Compliance (BIR Approved)</li><li>Web Based Modules</li><li>Paperless Approval Process</li><li>Consolidated Financials</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/slm.svg" alt="" width="72" height="72"><span class="num">02</span><h3>Cooperatives and Micro Finance</h3><p class="prod">SLM, Savings and Loan Manager</p><p>Savings and Loan Manager is a comprehensive software package that is specifically designed &amp; developed to meet the need and demand of cooperatives, SLAI and Lending Institution.</p><ul class="chips"><li>Real-Time access to transaction</li><li>Fully Integrated modules that eliminate data re-entry</li><li>Database Audit Trail Features</li><li>More than 50 reports available</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/rptas.svg" alt="" width="72" height="72"><span class="num">03</span><h3>Local Government Unit</h3><p class="prod">RISE LGU</p><p>RISE LGU is a comprehensive software solution that provides revenue-generating information, financial management, governance, and administration systems for local government units.</p><ul class="chips"><li>Real Property Tax Assessment System</li><li>Business Permit &amp; License System</li><li>Revenue Collection System</li><li>Budget and Expense Monitoring System</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/erp-supply-chain.svg" alt="" width="72" height="72"><span class="num">04</span><h3>ERP for Manufacturing</h3><p class="prod">QAD Manufacturing / Supply Chain Solutions</p><p>QAD Manufacturing/Supply Chain Solutions is the best-of-breed supply chain-enabled enterprise resource planning (ERP) solution.</p><ul class="chips"><li>Automotive</li><li>Consumer Products</li><li>Electronics</li><li>Food and Beverage</li><li>Industrial Products</li><li>Life Sciences</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/hrdesk.svg" alt="" width="72" height="72"><span class="num">05</span><h3>Payroll Systems</h3><p class="prod">HRDESK</p><p>Covers the administrative human capital tasks of employees’ service records, benefits entitlement, payroll processing, tax, retirement and other statutory requirement compliance.</p></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/progress.svg" alt="" width="72" height="72"><span class="num">06</span><h3>RDBMS and Development</h3><p class="prod">Progress</p><p>Information Managers, Inc. (INFOMAN) is the authorized distributor of Progress products and services in the Philippines.</p><ul class="chips"><li>Flexible frontend tooling</li><li>Modern, reliable, scalable and secure backend</li><li>Leading data connectivity capabilities</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/data-direct.svg" alt="" width="72" height="72"><span class="num">07</span><h3>Data Connectivity</h3><p class="prod">Progress DataDirect</p><p>Progress ® DataDirect ® offers unique data connectivity solutions for enterprises needing to better integrate data across Relational, Big Data and Cloud databases.</p><ul class="chips"><li>ODBC</li><li>JDBC</li><li>ADO.NET</li><li>OData</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><img src="../../../public/assets/concept-art/flexhr.svg" alt="" width="72" height="72"><span class="num">08</span><h3>Human Resources Information Systems (HRIS)</h3><p class="prod">flexHR</p><p>flexHR® is a versatile, user friendly and integrated Human Capital Management System that empowers the management of your organization’s Human Capital efficiently and effectively.</p><ul class="chips"><li>Attendance and shift with embedded heuristics artificial intelligence</li><li>Wage cost integration to other 3rd party GL system</li><li>Unlimited levels of approver in route</li></ul></div></li><li class="stop"><span class="dot"></span><div class="card"><h2 class="head head--blue">What we do?</h2><h3>Infoman Services</h3><p>We help our clients implement their business critical solutions thereby increasing sales, improving loyalty, reducing costs, and enhancing profitability.</p><h3>Consulting Services</h3><p>We exercise quick and efficient implementation keeping you aware of the best solutions for your business.</p><h3>Training Services</h3><p>We provide complete training solutions for every level of user you need.</p><h3>Customer Support</h3><p>We provide superior and ongoing customer support, software upgrades and fixes.</p></div></li><li class="stop"><span class="dot"></span><div class="card"><h2 class="head">Who we serve?</h2><ul class="names"><li>Pacific Union Insurance Company</li><li>Mercury Group of Companies</li><li>EasyCash Lending Company Inc.</li><li>City of San Fernando Pampanga</li><li>CafeFrance Group</li><li>Manila Bulletin</li></ul></div></li><li class="stop" id="careers"><span class="dot"></span><div class="card"><h2 class="head head--ink">Careers</h2><p>Our people are dedicated in designing, developing and delivering software solutions and improvements that positively impacts the way our customers conduct their businesses.</p><p>If you see yourself thriving in this kind of a work environment, then we may have a spot for you. We currently have job openings for the following positions:</p><h3>Sales</h3><ul><li>Sales And Marketing Staff</li></ul><h3>ERP</h3><ul><li>ERP Business Analyst / Functional Consultant</li></ul><h3>Application Development</h3><ul><li>Project Manager</li><li>Business Consultant</li><li>Jr Project Manager</li><li>Programmer / Systems Developer</li><li>Systems Analyst</li><li>Technical Writer</li></ul><h3>Trainee</h3><ul><li>OJT</li></ul><p>For interested applicants, please send your updated resume to <a href="mailto:admin@infomaninc.com">admin@infomaninc.com</a></p></div></li></ol></div>
+<section class="map" id="contact"><div class="map__view">
+<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="world">
+<g class="blocks"><rect x="150" y="160" width="200" height="140" /><rect x="410" y="160" width="230" height="140" /><rect x="960" y="160" width="220" height="140" /><rect x="150" y="360" width="200" height="250" /><rect x="410" y="360" width="200" height="250" /><rect x="960" y="360" width="230" height="100" /><rect x="960" y="480" width="230" height="130" /><rect x="150" y="670" width="200" height="150" /><rect x="410" y="670" width="260" height="150" /><rect x="730" y="670" width="180" height="150" /><rect x="960" y="670" width="230" height="150" /><rect x="1250" y="360" width="200" height="250" /></g><g class="streets"><path d="M120 -200 V1200" /><path d="M380 -200 V1200" /><path d="M940 -200 V1200" /><path d="M1220 -200 V1200" /><path d="M1480 -200 V1200" /><path d="M-200 130 H1800" /><path d="M-200 330 H1800" /><path d="M-200 640 H1800" /><path d="M-200 850 H1800" /></g>
+<path class="route" d="M800 -300 V240 L720 320 V455"/><path class="route route--done" d="M800 -300 V240 L720 320 V455"/>
+<g class="office"><rect x="672" y="470" width="96" height="70"/><rect x="708" y="512" width="24" height="28" fill="#0ec20e"/></g>
+<text x="720" y="566" text-anchor="middle">State Condominium 1</text>
+<image class="mtrain" href="../../../public/assets/concept-art/train.svg" width="30" height="86"/>
+</g></svg>
+<span class="note">Placeholder map: these streets are not real yet</span>
+<div class="info"><h2>Contact Us</h2>
+<p>Thank you for visiting the Information Managers, Inc. website. For all product inquiries or to learn more about INFOMAN solutions, email us at <a href="mailto:sales@infomaninc.com">sales@infomaninc.com</a></p>
+<div class="photo">Photo of the building front goes here</div>
+<address>Suite 704 State Condominium 1, 186 Salcedo St. Legazpi Village, Makati City, Metro Manila 1229, Philippines</address><ul><li><a href="tel:(632) 8 843-1786">(632) 8 843-1786</a></li><li><a href="tel:(632) 8 843-6581">(632) 8 843-6581</a></li></ul><a class="btn btn--green" href="https://www.google.com/maps/search/?api=1&query=Suite%20704%20State%20Condominium%201%2C%20186%20Salcedo%20St.%20Legazpi%20Village%2C%20Makati%20City%2C%20Metro%20Manila%201229%2C%20Philippines">Open in Google Maps</a></div>
+</div></section>
+<script>
+// Preview: runs even with Windows animation effects off, so the motion can be judged.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const $ = (s) => document.querySelector(s), clamp = (v) => Math.min(1, Math.max(0, v));
+const way = $('.way'), train = $('.train'), ahead = $('.ahead'), done = $('.done');
+const stops = [...document.querySelectorAll('.stop')];
+const map = $('.map'), world = $('.world'), mtrain = $('.mtrain'), route = $('.route'), routeDone = $('.route--done'), hero = $('.hero__in');
+let marks = [], total = 0, now = 0, goal = 0, from = 0, began = 0, here;
+
+// Metro-style line: straight down, a 45 degree swing, straight down again.
+function layout() {
+  const box = way.getBoundingClientRect();
+  const pts = stops.map((s) => { const d = s.querySelector('.dot').getBoundingClientRect(); return [d.left + d.width / 2 - box.left, d.top + d.height / 2 - box.top]; });
+  const word = $('.title');
+  let [x, y] = [pts[0][0], word.offsetTop + word.offsetHeight / 2], d = `M${x} ${y}`, len = 0;
+  marks = pts.map(([nx, ny]) => {
+    const dx = Math.abs(nx - x), mid = (y + ny) / 2;
+    d += ` L${x} ${mid - dx / 2} L${nx} ${mid + dx / 2} L${nx} ${ny}`;
+    len += (ny - y - dx) + dx * Math.SQRT2;
+    [x, y] = [nx, ny];
+    return len;
+  });
+  d += ` L${x} ${way.offsetHeight}`;
+  ahead.setAttribute('d', d); done.setAttribute('d', d);
+  total = ahead.getTotalLength();
+  done.style.strokeDasharray = total;
+  now = goal = from = Math.min(now, total);
+  update();
+}
+const lengthAtY = (y) => { let a = 0, b = total; for (let i = 0; i < 18; i++) { const m = (a + b) / 2; ahead.getPointAtLength(m).y < y ? a = m : b = m; } return a; };
+function draw() {
+  const p = ahead.getPointAtLength(now), a = ahead.getPointAtLength(now - 40), b = ahead.getPointAtLength(now + 40);
+  const turn = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI - 90;
+  train.style.transform = `translate(${p.x - 18}px, ${p.y - 52}px) rotate(${turn}deg)`;
+  done.style.strokeDashoffset = total - now;
+}
+function tick(t) {
+  const k = clamp((t - began) / 1000), ease = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+  now = from + (goal - from) * ease;
+  draw();
+  if (k < 1) requestAnimationFrame(tick);
+}
+function haze(el, p, px) { p = clamp(p); el.style.filter = p ? `blur(${p * px}px) opacity(${1 - p * .85})` : ''; }
+
+function update() {
+  const dots = stops.map((s) => s.querySelector('.dot').getBoundingClientRect());
+  let i = -1;
+  dots.forEach((d, n) => { if (d.top <= innerHeight * .65) i = n; });
+  const parked = i < 0 ? 0 : marks[i];
+  // Before the first station the scroll itself drives the train out of the word.
+  const out = i < 0 ? lengthAtY(Math.min(innerHeight * .6 - way.getBoundingClientRect().top, dots[0].top - way.getBoundingClientRect().top)) : 0;
+  // Stop taller than the screen: ride the top edge until the next dot arrives.
+  const edgeY = 130 - way.getBoundingClientRect().top;
+  const edge = i >= 0 && edgeY > ahead.getPointAtLength(parked).y ? lengthAtY(Math.min(edgeY, way.offsetHeight - 60)) : 0;
+  if (i < 0) { now = goal = from = out; draw(); }
+  else if (edge > parked) { now = goal = from = edge; draw(); }
+  else if (parked !== goal) { from = now; goal = parked; began = performance.now(); requestAnimationFrame(tick); }
+  else draw();
+  if (stops[i] !== here) { here?.classList.remove('here'); here = stops[i]; here?.classList.add('here'); }
+  stops.slice(0, i + 1).forEach((s) => s.classList.add('on'));
+  haze(hero, innerWidth >= 1024 ? scrollY / (innerHeight * .65) : 1 - hero.getBoundingClientRect().bottom / (innerHeight * .6), 24);
+  stops.forEach((s) => haze(s.querySelector('.card'), 1 - s.getBoundingClientRect().bottom / (innerHeight * .45), 12));
+
+  // The map: scroll zooms in on the office while the train drives down to the door.
+  const r = map.getBoundingClientRect(), p = clamp((52 - r.top) / (r.height - innerHeight));
+  const z = 1 + 1.8 * (1 - (1 - p) ** 2);
+  world.setAttribute('transform', `translate(720 430) scale(${z}) translate(-720 -470)`);
+  const L = route.getTotalLength(), at = L * clamp(.25 + p);
+  const q = route.getPointAtLength(at), a = route.getPointAtLength(at - 20), b = route.getPointAtLength(Math.min(L, at + 20));
+  mtrain.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI - 90}) translate(-15 -86)`);
+  routeDone.style.strokeDasharray = L; routeDone.style.strokeDashoffset = L - at + 40;
+  map.classList.toggle('arrived', p > .6);
+}
+addEventListener('scroll', update, { passive: true });
+new ResizeObserver(layout).observe(way);
+</script></body></html>

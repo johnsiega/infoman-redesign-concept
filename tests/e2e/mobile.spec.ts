@@ -15,6 +15,8 @@ for (const route of routes) {
 
   test(`/${route} tap targets are at least 44 × 44 px`, async ({ page }) => {
     await page.goto(route);
+    // The menu flips in on load; measuring mid-flip gives a squashed box.
+    await page.evaluate(() => Promise.all(document.querySelector('.sign')!.getAnimations({ subtree: true }).map((a) => a.finished)));
     const small = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('a, button, input, select, textarea, summary')]
         .filter((el) => !el.closest('p')) // inline links in running text are exempt (WCAG 2.5.8)

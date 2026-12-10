@@ -6,7 +6,7 @@ for (const route of routes) {
     await page.goto(route);
     const own = new URL(baseURL!).origin;
     const refs = await page.evaluate(() =>
-      [...document.querySelectorAll('[href], [src]')].map((e) => (e as HTMLAnchorElement).href || (e as HTMLImageElement).src),
+      [...document.querySelectorAll('[href], [src]')].map((e) => new URL(e.getAttribute('href') ?? e.getAttribute('src')!, location.href).href),
     );
     const internal = [...new Set(refs.filter((u) => u.startsWith(own)).map((u) => u.split('#')[0]))];
     const broken: string[] = [];

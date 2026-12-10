@@ -1,62 +1,43 @@
 import { test, expect } from '@playwright/test';
 import { BASE } from '../../repo.config.mjs';
 
-// Grows with each page task in Phase 3. The nav links only to pages that exist.
-const EXPECTED_NAV = [BASE, `${BASE}#offer`, `${BASE}careers/`, `${BASE}contact/`];
+// One page: every menu item scrolls to a section of Home.
+const EXPECTED_NAV = [BASE, `${BASE}#solutions`, `${BASE}#careers`, `${BASE}#contact`];
 
-test('main navigation links to exactly the pages that exist', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+test('main navigation links to Home and its three sections', async ({ page }) => {
   await page.goto('');
   const paths = await page.getByRole('navigation', { name: 'Main' }).getByRole('link')
     .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).hash));
   expect(paths).toEqual(EXPECTED_NAV);
+  for (const hash of ['solutions', 'careers', 'contact']) await expect(page.locator(`#${hash}`)).toHaveCount(1);
 });
 
-test('desktop shows the navigation and no menu button', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('');
-  await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
-});
-
-test.describe('mobile menu at 375 px', () => {
-  test.use({ viewport: { width: 375, height: 812 } });
-
-  test('starts closed, opens with Enter, and closes with Escape, returning focus to the button', async ({ page }) => {
+for (const width of [375, 1280]) {
+  test(`all four links stay on screen at ${width} px, with no menu button`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
     await page.goto('');
-    const toggle = page.getByRole('button', { name: 'Menu' });
-    const nav = page.getByRole('navigation', { name: 'Main' });
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(nav).toBeHidden();
-    await toggle.focus();
-    await page.keyboard.press('Enter');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    await expect(nav.getByRole('link').first()).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(nav).toBeHidden();
-    await expect(toggle).toBeFocused();
+    await page.evaluate(() => window.scrollTo(0, 2000));
+    for (const link of await page.getByRole('navigation', { name: 'Main' }).getByRole('link').all()) await expect(link).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'Menu' })).toHaveCount(0);
   });
+}
 
-  test('closes after a link to a section on the same page is tapped', async ({ page }) => {
+for (const [label, target] of [['Careers', '#careers h2'], ['Contact Us', '#contact h2']]) {
+  test(`${label} scrolls down the line instead of jumping`, async ({ page }) => {
     await page.goto('');
-    const toggle = page.getByRole('button', { name: 'Menu' });
-    await toggle.click();
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Solutions' }).click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#offer')).toBeInViewport();
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      (window as unknown as { seen: number[] }).seen = seen;
+      addEventListener('scroll', () => seen.push(Math.round(scrollY)), { passive: true });
+    });
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label }).click();
+    await expect(page.locator(target)).toBeInViewport({ timeout: 10000 });
+    const steps = await page.evaluate(() => new Set((window as unknown as { seen: number[] }).seen).size);
+    expect(steps).toBeGreaterThan(5);
+    await expect.poll(() => page.locator('.train, .map__train').evaluateAll((els) =>
+      els.some((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }))).toBe(true);
   });
-
-  test('opens and closes by tap', async ({ page }) => {
-    await page.goto('');
-    const toggle = page.getByRole('button', { name: 'Menu' });
-    await expect(toggle).toBeVisible(); // fail on an assertion, not a click timeout, when the button is missing
-    await toggle.click();
-    await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
-    await toggle.click();
-    await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
-  });
-});
+}
 
 test('the logo is the real Infoman logo and links home', async ({ page }) => {
   await page.goto('');
