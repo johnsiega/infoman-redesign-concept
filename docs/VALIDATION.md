@@ -19,7 +19,7 @@ The two sites are not the same size: the concept is one page, so this compares p
 ## Test results
 
 - Unit tests: 31 of 31.
-- Browser tests: 165 of 165, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only. Tests answer for the map and Street View hosts themselves.
+- Browser tests: 168 of 168, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only. Tests answer for the map and Street View hosts themselves.
 - Not in the numbers above: reaching Contact also loads the map library (about 300 KB plus a 150 KB worker, compressed), map tiles and Google Street View.
 
 ## About `robots.txt`

@@ -182,5 +182,5 @@ if (journey) {
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', layout);
   new ResizeObserver(layout).observe(journey); // also runs once now, and again when fonts load
-  if (location.hash && document.getElementById(location.hash.slice(1))) addEventListener('load', () => scrollTo(0, targetY(location.hash)));
+  if (location.hash && document.getElementById(location.hash.slice(1))) addEventListener('load', () => setTimeout(() => scrollTo(0, targetY(location.hash)))); // after WebKit's own jump to the section
 }

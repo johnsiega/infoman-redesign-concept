@@ -46,3 +46,9 @@ test('the logo is the real Infoman logo and links home', async ({ page }) => {
   const logo = page.getByRole('banner').getByRole('img', { name: 'Information Managers, Inc.' });
   await expect(logo).toHaveAttribute('src', `${BASE}assets/infoman-brand/logo3.png`);
 });
+
+test('opening a #contact link directly shows the finished map', async ({ page, baseURL }) => {
+  await stubOutside(page, baseURL!);
+  await page.goto('#contact');
+  await expect(page.locator('.map')).toHaveClass(/arrived/);
+});
