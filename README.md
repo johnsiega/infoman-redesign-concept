@@ -2,7 +2,7 @@
 
 > Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: [infomaninc.com](https://www.infomaninc.com)
 
-A concept and portfolio piece: four pages (Home, Solutions, Careers and Contact) that redesign infomaninc.com as a "Line Map" journey. Names, copy and the logo belong to Information Managers, Inc.
+A concept and portfolio piece: three pages (Home with the Solutions line, Careers and Contact) that redesign infomaninc.com as a "Line Map" journey. Names, copy and the logo belong to Information Managers, Inc.
 
 - Live URL (once deployed): <https://johnsiega.github.io/infoman-redesign-concept/>
 - Official site: <https://www.infomaninc.com>

@@ -69,3 +69,9 @@
 
 - **Decision:** the train is red, a two-car top-down design, an exception to the black and green palette.
 - **Decided by:** John.
+
+## 2026-12-11: Solutions is part of Home
+
+- **Decision:** remove the separate Solutions page. The "Solutions" menu item goes to the product line on Home, which is labelled "Solutions".
+- **Why:** the page repeated Home's eight stations and added nothing.
+- **Decided by:** John.

@@ -2,13 +2,13 @@ import { test, expect } from '@playwright/test';
 import { BASE } from '../../repo.config.mjs';
 
 // Grows with each page task in Phase 3. The nav links only to pages that exist.
-const EXPECTED_NAV = [BASE, `${BASE}solutions/`, `${BASE}careers/`, `${BASE}contact/`];
+const EXPECTED_NAV = [BASE, `${BASE}#offer`, `${BASE}careers/`, `${BASE}contact/`];
 
 test('main navigation links to exactly the pages that exist', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('');
   const paths = await page.getByRole('navigation', { name: 'Main' }).getByRole('link')
-    .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
+    .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname + (a as HTMLAnchorElement).hash));
   expect(paths).toEqual(EXPECTED_NAV);
 });
 
@@ -36,6 +36,15 @@ test.describe('mobile menu at 375 px', () => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await expect(nav).toBeHidden();
     await expect(toggle).toBeFocused();
+  });
+
+  test('closes after a link to a section on the same page is tapped', async ({ page }) => {
+    await page.goto('');
+    const toggle = page.getByRole('button', { name: 'Menu' });
+    await toggle.click();
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Solutions' }).click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#offer')).toBeInViewport();
   });
 
   test('opens and closes by tap', async ({ page }) => {
