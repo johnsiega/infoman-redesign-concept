@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { routes } from './routes';
 
-test('the home page is built', () => {
-  expect(routes).toContain('');
+test('exactly the option A pages are built', () => {
+  expect(routes).toEqual(['', 'careers/', 'contact/', 'solutions/']);
 });
 
 for (const route of routes) {
