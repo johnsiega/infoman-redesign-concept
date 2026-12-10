@@ -103,7 +103,7 @@ Design Read:
 | Who We Are | https://www.infomaninc.com/about.php | The hero paragraph |
 | Products | https://www.infomaninc.com/products/sureway.php, https://www.infomaninc.com/products/slm.php, https://www.infomaninc.com/products/rptas.php, https://www.infomaninc.com/products/erp_supply_chain.php, https://www.infomaninc.com/products/hrdesk.php, https://www.infomaninc.com/products/progress.php, https://www.infomaninc.com/products/data_direct.php, https://www.infomaninc.com/products/flexhr.php | Product summaries |
 | Services | https://www.infomaninc.com/services.php | The 4 services |
-| Careers | https://www.infomaninc.com/careers.php | Job titles and the apply address |
+| Careers | https://www.infomaninc.com/careers.php | Job titles, the apply address and the three sentences on the Careers page |
 
 ## 8. Concept art
 

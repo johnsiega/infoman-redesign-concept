@@ -84,3 +84,19 @@ test.describe('Solutions', () => {
     await expect(page.locator('.train')).toHaveCount(0);
   });
 });
+
+const EXPECTED_GROUPS = ['Sales', 'ERP', 'Application Development', 'Trainee'];
+const EXPECTED_JOB_COUNT = 9; // hand count from careers.php, 2026-12-10
+
+test.describe('Careers', () => {
+  test.beforeEach(async ({ page }) => { await page.goto('careers/'); });
+  test('groups the openings the way their careers page does', async ({ page }) => {
+    await expect(page.locator('main h2[data-group]')).toHaveText(EXPECTED_GROUPS);
+  });
+  test('lists every opening', async ({ page }) => {
+    await expect(page.locator('[data-job]')).toHaveCount(EXPECTED_JOB_COUNT);
+  });
+  test('shows the apply address from their careers page', async ({ page }) => {
+    await expect(page.locator('main a[href="mailto:admin@infomaninc.com"]')).toBeVisible();
+  });
+});

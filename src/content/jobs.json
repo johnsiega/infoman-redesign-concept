@@ -1,1 +1,11 @@
-[]
+[
+  {"title": "Sales And Marketing Staff", "group": "Sales"},
+  {"title": "ERP Business Analyst / Functional Consultant", "group": "ERP"},
+  {"title": "Project Manager", "group": "Application Development"},
+  {"title": "Business Consultant", "group": "Application Development"},
+  {"title": "Jr Project Manager", "group": "Application Development"},
+  {"title": "Programmer / Systems Developer", "group": "Application Development"},
+  {"title": "Systems Analyst", "group": "Application Development"},
+  {"title": "Technical Writer", "group": "Application Development"},
+  {"title": "OJT", "group": "Trainee"}
+]
