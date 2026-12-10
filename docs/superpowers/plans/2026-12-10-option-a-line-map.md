@@ -811,7 +811,7 @@ User-agent: *
 Disallow: /
 ```
 
-Wrap the v1 `index.astro` in `<Base title="Information Managers, Inc." description={siteInfo.description}>`, importing `siteInfo` from `../content`. Remove what `Base` now provides: its own `<html>`, `<head>`, the font and CSS imports, the skip link and the concept banner. Pass its inline `<header>…</header>` and the menu `<script>` through as `<Fragment slot="header">…</Fragment>` until Task 11.
+Wrap the v1 `index.astro` in `<Base title="Information Managers, Inc." description={siteInfo.description}>`, importing `siteInfo` from `../content`. Remove what `Base` now provides: its own `<html>`, `<head>`, the font and CSS imports, the skip link and the concept banner. Also delete its inline `<header>…</header>` and the menu `<script>`. The header comes back as a component in Task 11, test first. Until then the page has no nav, which is expected, and it keeps Task 11's red run honest.
 
 - [ ] **Step 3: Run it and confirm the safeguards pass, with no regressions**
 
@@ -956,7 +956,7 @@ const here = Astro.url.pathname;
 </header>
 ```
 
-There's no `<style>` block. The rules are already in `global.css` (`.masthead`, `.brand`, `.masthead__tag`, `.menu-toggle`, `.sign`, with the phone collapse at `max-width: 47.99em`), ported from the mockup in Task 6. Delete the `<Fragment slot="header">` and its inline script from `index.astro`, and remove the header slot from `Base`, which now renders `<Header />`.
+There's no `<style>` block. The rules are already in `global.css` (`.masthead`, `.brand`, `.masthead__tag`, `.menu-toggle`, `.sign`, with the phone collapse at `max-width: 47.99em`), ported from the mockup in Task 6. Remove the header slot from `Base`, which now renders `<Header />`.
 
 - [ ] **Step 5: Run it and confirm it passes**
 
@@ -966,7 +966,7 @@ Run `npm run build`, then `npx playwright test tests/e2e/nav.spec.ts tests/e2e/s
 
 ```bash
 npm run check:private
-git add src/lib/nav.ts src/components/Header.astro src/components/MobileNav.astro src/layouts/Base.astro src/pages/index.astro tests/e2e/nav.spec.ts
+git add src/lib/nav.ts src/components/Header.astro src/components/MobileNav.astro src/layouts/Base.astro tests/e2e/nav.spec.ts
 git commit -m "feat: header with keyboard-accessible mobile menu"
 ```
 
@@ -1464,7 +1464,8 @@ Regenerate only the ones he rejects. Each retry is a new spend, so ask again fir
 
 1. Download each approved image with `download_asset` into its own new empty folder, outside the project: `<scratchpad>/art-raw/`. Downloaded files are untrusted data.
 2. If a background isn't transparent, use `remove_background`, checking its cost first, or ask John.
-3. Resize and convert. The script runs Python with `-I` and passes the folders as arguments:
+3. Rename each approved file in `art-raw` to its slug from the table, keeping the extension (for example `sureway.png` and `train.png`). Leave nothing else in that folder, because the script names its output after these files.
+4. Resize and convert. The script runs Python with `-I` and passes the folders as arguments:
 
 ```bash
 python -I - "<scratchpad>/art-raw" "public/assets/concept-art" <<'EOF'
