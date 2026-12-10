@@ -1,1 +1,6 @@
-[]
+[
+  {"title": "Infoman Services", "summary": "We help our clients implement their business critical solutions thereby increasing sales, improving loyalty, reducing costs, and enhancing profitability."},
+  {"title": "Consulting Services", "summary": "We exercise quick and efficient implementation keeping you aware of the best solutions for your business."},
+  {"title": "Training Services", "summary": "We provide complete training solutions for every level of user you need."},
+  {"title": "Customer Support", "summary": "We provide superior and ongoing customer support, software upgrades and fixes."}
+]

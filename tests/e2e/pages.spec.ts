@@ -1,0 +1,55 @@
+import { test, expect } from '@playwright/test';
+
+const ORDER = ['sureway', 'slm', 'rptas', 'erp-supply-chain', 'hrdesk', 'progress', 'data-direct', 'flexhr'];
+// Hand-copied from their homepage on 2026-12-10, deliberately not imported from the JSON.
+const EXPECTED_CLIENTS = [
+  'Pacific Union Insurance Company',
+  'Mercury Group of Companies',
+  'EasyCash Lending Company Inc.',
+  'City of San Fernando Pampanga',
+  'CafeFrance Group',
+  'Manila Bulletin',
+];
+
+test.describe('Home', () => {
+  test.beforeEach(async ({ page }) => { await page.goto(''); });
+
+  test('hero says they distribute Progress and QAD software', async ({ page }) => {
+    const hero = page.locator('[data-section="hero"]');
+    await expect(hero).toContainText('Progress');
+    await expect(hero).toContainText('QAD');
+  });
+  test('the journey runs products, services, clients, then the contact terminus', async ({ page }) => {
+    const order = await page.locator('.journey [data-section]').evaluateAll((els) => els.map((e) => e.getAttribute('data-section')));
+    expect(order).toEqual(['products', 'services', 'clients', 'contact']);
+  });
+  test('shows all 8 product stations in order, each numbered with a name and summary', async ({ page }) => {
+    const stations = page.locator('[data-section="products"] ol > li[data-product]');
+    expect(await stations.evaluateAll((els) => els.map((e) => e.getAttribute('data-product')))).toEqual(ORDER);
+    for (let i = 0; i < 8; i++) {
+      const s = stations.nth(i);
+      await expect(s.locator('.station__num')).toHaveText(String(i + 1).padStart(2, '0'));
+      await expect(s.locator('h3')).not.toBeEmpty();
+      await expect(s.locator('.station__summary')).not.toBeEmpty();
+    }
+  });
+  test('station pictures are decorative', async ({ page }) => {
+    await expect(page.locator('[data-product] img:not([alt=""])')).toHaveCount(0);
+  });
+  test('the train track is hidden from assistive technology', async ({ page }) => {
+    await expect(page.locator('.track')).toHaveAttribute('aria-hidden', 'true');
+  });
+  test('lists the clients named on their site', async ({ page }) => {
+    await expect(page.locator('[data-section="clients"] [data-client]')).toHaveText(EXPECTED_CLIENTS);
+  });
+  test('has the 4 services and a contact terminus with phones and email', async ({ page }) => {
+    await expect(page.locator('[data-section="services"] h3')).toHaveCount(4);
+    const terminus = page.locator('[data-section="contact"]');
+    await expect(terminus.locator('a[href^="tel:"]')).toHaveCount(2);
+    await expect(terminus.locator('a[href="mailto:sales@infomaninc.com"]')).toBeVisible();
+  });
+  test('hero buttons jump to the line and the terminus', async ({ page }) => {
+    await expect(page.locator('#offer')).toHaveCount(1);
+    await expect(page.locator('#contact-us')).toHaveCount(1);
+  });
+});

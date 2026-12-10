@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { siteInfo } from '../content';
+import Station from '../components/Station.astro';
+import { siteInfo, products, services, clients } from '../content';
+import { tel } from '../lib/tel';
 ---
 <Base title="Information Managers, Inc." description={siteInfo.description}>
   <section class="hero" data-section="hero">
@@ -16,7 +18,39 @@ import { siteInfo } from '../content';
       </div>
     </div>
   </section>
-  <div class="container" style="padding-block: 3rem">
-    <p class="placeholder" style="min-height: 8rem">[the line: 8 stations, interchange, clients, terminus (Task 13)]</p>
+
+  <div class="journey">
+    <div class="track" aria-hidden="true">
+      <div class="trail"></div>
+      <div class="train"><div class="placeholder">[train]</div></div>
+    </div>
+    <div class="stops">
+      <section class="stop" data-section="products" aria-labelledby="offer">
+        <h2 id="offer" class="sign-heading sign-heading--green">What we offer?</h2>
+        <ol class="stations">{products.map((p, i) => <Station product={p} n={i + 1} />)}</ol>
+      </section>
+
+      <section class="stop" data-section="services" aria-labelledby="do">
+        <div class="stop__marker" aria-hidden="true"></div>
+        <h2 id="do" class="sign-heading sign-heading--blue">What we do?</h2>
+        <ul class="branches">{services.map((s) => <li class="branch"><h3>{s.title}</h3><p>{s.summary}</p></li>)}</ul>
+      </section>
+
+      <section class="stop" data-section="clients" aria-labelledby="serve">
+        <div class="stop__marker" aria-hidden="true"></div>
+        <h2 id="serve" class="sign-heading sign-heading--green">Who we serve?</h2>
+        <ul class="clients">{clients.map((c) => <li data-client>{c.name}</li>)}</ul>
+      </section>
+
+      <section class="stop terminus" data-section="contact" aria-labelledby="contact-us">
+        <div class="stop__marker" aria-hidden="true"></div>
+        <h2 id="contact-us">Contact Us?</h2>
+        <p>To learn more about our products and services, please contact our Sales Team.</p>
+        <dl>
+          {siteInfo.phones.map((p) => <><dt>Phone</dt><dd><a class="tap" href={tel(p)}>{p}</a></dd></>)}
+          <dt>Email</dt><dd><a class="tap" href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></dd>
+        </dl>
+      </section>
+    </div>
   </div>
 </Base>
