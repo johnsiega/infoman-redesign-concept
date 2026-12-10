@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { BASE } from '../../repo.config.mjs';
 
 // Grows with each page task in Phase 3. The nav links only to pages that exist.
-const EXPECTED_NAV = [BASE];
+const EXPECTED_NAV = [BASE, `${BASE}solutions/`];
 
 test('main navigation links to exactly the pages that exist', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });

@@ -65,3 +65,22 @@ test.describe('Home', () => {
     await shows('.train img', 'train');
   });
 });
+
+test.describe('Solutions', () => {
+  test.beforeEach(async ({ page }) => { await page.goto('solutions/'); });
+  test('has one h1 naming the page', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Solutions/);
+  });
+  test('lists all 8 product lines in order', async ({ page }) => {
+    const slugs = await page.locator('[data-product]').evaluateAll((els) => els.map((e) => e.getAttribute('data-product')));
+    expect(slugs).toEqual(ORDER);
+  });
+  test('product cards are not links until product pages exist', async ({ page }) => {
+    await expect(page.locator('[data-product]')).toHaveCount(8);
+    await expect(page.locator('[data-product] a')).toHaveCount(0);
+  });
+  test('shows the line without a train', async ({ page }) => {
+    await expect(page.locator('.track')).toHaveCount(1);
+    await expect(page.locator('.train')).toHaveCount(0);
+  });
+});
