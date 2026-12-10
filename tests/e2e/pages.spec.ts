@@ -103,3 +103,10 @@ test.describe('Contact', () => {
     await expect(page.locator('iframe')).toHaveCount(0);
   });
 });
+
+// The suite's other tests never see the slam-in animation finish, so check its end state.
+test('every word of the hero headline is visible once the animation ends', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('');
+  for (const word of await page.locator('.cover span').all()) await expect(word).toHaveCSS('visibility', 'visible');
+});
