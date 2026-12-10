@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { BASE } from '../../repo.config.mjs';
-import { stubOutside } from './stub';
+import { stubOutside, needsMap } from './stub';
 
 // One page: every menu item scrolls to a section of Home.
 const EXPECTED_NAV = [BASE, `${BASE}#solutions`, `${BASE}#careers`, `${BASE}#contact`];
@@ -50,5 +50,6 @@ test('the logo is the real Infoman logo and links home', async ({ page }) => {
 test('opening a #contact link directly shows the finished map', async ({ page, baseURL }) => {
   await stubOutside(page, baseURL!);
   await page.goto('#contact');
+  await needsMap(page);
   await expect(page.locator('.map')).toHaveClass(/arrived/);
 });
