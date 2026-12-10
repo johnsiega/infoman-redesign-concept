@@ -75,3 +75,10 @@
 - **Decision:** remove the separate Solutions page. The "Solutions" menu item goes to the product line on Home, which is labelled "Solutions".
 - **Why:** the page repeated Home's eight stations and added nothing.
 - **Decided by:** John.
+
+## 2026-12-11: The train stops at stations
+
+- **Decision:** a small script parks the train at each dot and reveals that station's product details. It replaces "CSS-only sticky train"; the sticky CSS stays as the no-JavaScript fallback.
+- **Why:** the stops show the product details as a visitor reaches them. The page scroll is never locked.
+- **Kept out:** third-party company logos (no permission to use them).
+- **Decided by:** John.

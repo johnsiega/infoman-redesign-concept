@@ -8,7 +8,7 @@ Measured on 2026-12-11 against a local `astro preview` at the base path. The liv
 
 | | Before | After |
 |---|---|---|
-| Homepage transfer | about 4.8 MB | 160,644 bytes (budget 500,000) |
+| Homepage transfer | about 4.8 MB | 164,442 bytes (budget 500,000) |
 | Homepage requests | about 80 | 14 |
 | Other pages | not measured | Careers 150,965 · Contact 150,638 bytes (budget 800,000) |
 | Console errors | 8 or more on the homepage | 0 on all three pages |
@@ -19,8 +19,8 @@ The two sites are not the same size: the concept has three pages, so this compar
 
 ## Test results
 
-- Unit tests: 30 of 30.
-- Browser tests: 174 of 174, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only.
+- Unit tests: 31 of 31.
+- Browser tests: 189 of 189, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only.
 
 ## About `robots.txt`
 

@@ -85,8 +85,11 @@ p { text-wrap: pretty; max-width: 62ch; }
 .trail::before { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--line-w); margin-left: calc(var(--line-w) / -2); height: 400vh; background: var(--green); }
 .train { position: sticky; top: calc(50vh - var(--train)); width: calc(var(--train) * .7); height: calc(var(--train) * 2); margin-inline: auto; z-index: 3; }
 .train img, .train .placeholder { width: 100%; height: 100%; }
-.journey--static .trail, .journey--static .train { display: none; }
-.journey--static .track::before { background: var(--green); }
+
+/* Station stops (src/scripts/journey.ts). Without the script the sticky rules above apply. */
+.journey--stops .trail, .journey--stops .train { position: absolute; top: 0; transform: translateY(var(--y, 0px)); transition: transform .6s cubic-bezier(.645, .045, .355, 1); }
+.journey--stops .trail { left: 0; right: 0; }
+.journey--stops .train { left: 0; right: 0; }
 
 .stop { padding-block: 0 3rem; }
 /* Home doubles as the Solutions page, so this label is page-title sized. */
@@ -109,6 +112,21 @@ p { text-wrap: pretty; max-width: 62ch; }
 .station h3 { font: 800 clamp(1.25rem, 2.4vw, 1.625rem)/1.15 var(--font-sans); letter-spacing: -.01em; }
 .station__product { font: 700 .8125rem/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .station__summary { margin-top: .25rem; }
+.station__details { grid-column: -2; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.station__details li { border: 1px solid var(--ink); background: #fff; padding: .25rem .6rem; font-size: .875rem; font-weight: 600; line-height: 1.35; }
+
+/* Arrival */
+.station::before, .stop__marker::before { transition: transform .25s cubic-bezier(.23, 1, .32, 1), background-color .25s, border-color .25s; }
+.station.is-arrived::before { background: var(--green); transform: scale(1.35); }
+.stop__marker.is-arrived::before { background: var(--green); transform: scale(1.2); }
+.station { transition: background-color .3s ease-out; }
+.station.is-arrived { background-color: rgb(14 194 14 / .1); }
+.station.is-arrived .station__icon { animation: pop .45s cubic-bezier(.23, 1, .32, 1); }
+@keyframes pop { 40% { transform: scale(1.2) rotate(-4deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .journey--stops .station__details li { opacity: 0; transform: translateX(-12px); transition: opacity .3s ease-out, transform .3s cubic-bezier(.23, 1, .32, 1); transition-delay: calc(var(--i) * 70ms); }
+  .journey--stops .is-seen .station__details li { opacity: 1; transform: none; }
+}
 @media (min-width: 48em) {
   .station { grid-template-columns: 72px 3.5rem minmax(0, 1fr); padding-block: 3rem; }
   .station__icon { width: 72px; height: 72px; grid-row: span 3; }

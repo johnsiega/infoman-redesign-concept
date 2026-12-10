@@ -43,6 +43,8 @@ The Line Map is the base. The Front Page provides the pop, and uses it in one pl
 - **Careers:** the page head has h1 "Careers" and their first careers sentence. The 4 groups come next as `h2[data-group]` sign headings, alternating green and blue, then the 9 openings as `li[data-job]`. Last is the apply box with `mailto:admin@infomaninc.com`.
 - **Contact:** the page head has h1 "Contact Us" and their thank-you sentence. Below it are two cards: the office address in `<address>` with "Open in Google Maps" (a search link, not an iframe), and the Sales Team phones and email.
 
+**Changed 2026-12-11 (John):** the separate Solutions page is removed; the "Solutions" menu item goes to `/#offer` on Home.
+
 ## 3. The train (works the same in every browser, with no JS)
 
 It uses only `position: sticky` and `overflow: clip`. Both are supported in Chromium, Firefox 81 and later, and Safari 16 and later. It doesn't rely on `animation-timeline` or any scroll events.
@@ -84,6 +86,15 @@ It uses only `position: sticky` and `overflow: clip`. Both are supported in Chro
 | End | beside the terminus | — |
 
 All 11 dots sit at the track centre (x 69). There's no sideways scroll at 375 px.
+
+### Station stops (added 2026-12-11, approved by John)
+
+The sticky CSS above is now the no-JavaScript baseline. A small script on Home adds `.journey--stops`:
+
+- **Stop:** the current stop is the last dot (8 stations, 3 interchanges) above 65% of the screen height. The train parks just above that dot and stays there until the next dot arrives. The page scroll is never locked.
+- **Glide:** train and trail move by `transform` over 0.6 s, ease-in-out.
+- **Arrival:** the dot turns green and grows, the station icon pops, the card is tinted and its details slide in. Details stay once shown, and their space is always reserved, so the page never jumps.
+- **Reduced motion:** no transitions, the train jumps and every detail is shown. Without JavaScript every detail is shown too.
 
 ## 4. Visual system
 
@@ -150,6 +161,20 @@ There are 9 pictograms, made in Blueprint Studio after John approves them:
 | Contact | `contactus.php` | Suite 704 State Condominium 1, 186 Salcedo St. Legazpi Village, Makati City, Metro Manila 1229, Philippines. Phones (632) 8 843-1786 and (632) 8 843-6581. sales@infomaninc.com |
 
 Their menu writes "Human Resources Information Systems(HRIS)" with no space. The station heading adds a space before "(HRIS)". That is a typographic fix, recorded here.
+
+### Station details (added 2026-12-11, approved by John)
+
+Copied from each product page. Payroll Systems has none: `hrdesk.php` shows flexHR's text.
+
+| Station | Details | Source |
+|---|---|---|
+| Non-life Insurance | BIR and IC Compliance (BIR Approved); Web Based Modules; Paperless Approval Process; Consolidated Financials | `products/sureway.php` |
+| Cooperatives and Micro Finance | Real-Time access to transaction; Fully Integrated modules that eliminate data re-entry; Database Audit Trail Features; More than 50 reports available | `products/slm.php` |
+| Local Government Unit | Real Property Tax Assessment System; Business Permit & License System; Revenue Collection System; Budget and Expense Monitoring System | `products/rptas.php` |
+| ERP for Manufacturing | Automotive; Consumer Products; Electronics; Food and Beverage; Industrial Products; Life Sciences | `products/erp_supply_chain.php` |
+| RDBMS and Development | Flexible frontend tooling; Modern, reliable, scalable and secure backend; Leading data connectivity capabilities | `products/progress.php` |
+| Data Connectivity | ODBC; JDBC; ADO.NET; OData | `products/data_direct.php` |
+| HRIS (flexHR) | Attendance and shift with embedded heuristics artificial intelligence; Wage cost integration to other 3rd party GL system; Unlimited levels of approver in route | `products/flexhr.php` |
 
 ## 7. Testing
 

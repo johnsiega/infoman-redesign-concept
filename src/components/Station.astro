@@ -11,4 +11,5 @@ const { product: p, n } = Astro.props;
   <h3>{p.title}</h3>
   <p class="station__product">{p.productName}</p>
   <p class="station__summary">{p.summary}</p>
+  {p.details.length > 0 && <ul class="station__details">{p.details.map((d, i) => <li style={`--i:${i}`}>{d}</li>)}</ul>}
 </li>
