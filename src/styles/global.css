@@ -90,6 +90,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 .journey--stops .trail, .journey--stops .train { position: absolute; top: 0; transform: translateY(var(--y, 0px)); transition: transform .6s cubic-bezier(.645, .045, .355, 1); }
 .journey--stops .trail { left: 0; right: 0; }
 .journey--stops .train { left: 0; right: 0; }
+.journey--stops.is-riding .trail, .journey--stops.is-riding .train { transition: none; }
 
 .stop { padding-block: 0 3rem; }
 /* Home doubles as the Solutions page, so this label is page-title sized. */

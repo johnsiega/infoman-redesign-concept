@@ -16,7 +16,13 @@ if (journey) {
 
     const next = stops[index];
     // Nose 6px above the dot, so the lit dot stays visible.
-    const y = next ? Math.max(0, dotTop(next) - track.getBoundingClientRect().top - 6 - train.offsetHeight) : 0;
+    const box = track.getBoundingClientRect();
+    const parked = next ? Math.max(0, dotTop(next) - box.top - 6 - train.offsetHeight) : 0;
+    // A station taller than the screen: ride along the top edge until the next dot comes up.
+    const edge = Math.min(8 - box.top, box.height - train.offsetHeight);
+    const y = Math.max(parked, edge);
+    // No glide while riding the edge, or the train lags behind the scroll.
+    journey.classList.toggle('is-riding', edge > parked);
     train.style.setProperty('--y', `${y}px`);
     trail.style.setProperty('--y', `${next ? y + train.offsetHeight / 2 : 0}px`);
 

@@ -92,6 +92,7 @@ All 11 dots sit at the track centre (x 69). There's no sideways scroll at 375 px
 The sticky CSS above is now the no-JavaScript baseline. A small script on Home adds `.journey--stops`:
 
 - **Stop:** the current stop is the last dot (8 stations, 3 interchanges) above 65% of the screen height. The train parks just above that dot and stays there until the next dot arrives. The page scroll is never locked.
+- **Tall stations:** when the current station is taller than the screen, the train rides along the top edge until the next dot arrives.
 - **Glide:** train and trail move by `transform` over 0.6 s, ease-in-out.
 - **Arrival:** the dot turns green and grows, the station icon pops, the card is tinted and its details slide in. Details stay once shown, and their space is always reserved, so the page never jumps.
 - **Reduced motion:** no transitions, the train jumps and every detail is shown. Without JavaScript every detail is shown too.
@@ -188,7 +189,8 @@ Copied from each product page. Payroll Systems has none: `hrdesk.php` shows flex
   | Point | Assertions |
   |---|---|
   | Start | green ≤ 1 px |
-  | Middle of the track | train centre within ±40 px of `innerHeight / 2`, and green length greater than at the start |
+  | Middle of the track | train on screen, and green length greater than at the start |
+  | Every 40 px down the line | train fully on screen (added 2026-12-11) |
   | End of the page | train bottom ≤ track bottom + 1 |
 
   **Red run:** the same markup without the sticky rules.

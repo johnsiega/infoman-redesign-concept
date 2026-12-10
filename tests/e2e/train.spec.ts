@@ -65,6 +65,22 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
       expect(m.green).toBeGreaterThan(100);
     });
 
+    test('never leaves the screen on the way down the line', async ({ page }) => {
+      const lost = await page.evaluate(async () => {
+        const track = document.querySelector<HTMLElement>('.track')!;
+        const train = document.querySelector<HTMLElement>('.train')!;
+        const off: string[] = [];
+        for (let y = track.getBoundingClientRect().top + scrollY - innerHeight / 2; ; y += 40) {
+          scrollTo(0, y);
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const r = train.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > innerHeight) off.push(`${Math.round(scrollY)}: ${Math.round(r.top)}`);
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return off;
+        }
+      });
+      expect(lost).toEqual([]);
+    });
+
     test('stops at a station and stays there while the page keeps scrolling a little', async ({ page }) => {
       const third = page.locator('.station').nth(2);
       // Gap between the third station's dot and the train's nose.
@@ -81,12 +97,10 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
       await expect(page.locator('.is-arrived')).toHaveCount(1);
     });
 
-    test('parks at the terminus, never past the end of the line', async ({ page }) => {
+    test('parks on screen at the terminus, never past the end of the line', async ({ page }) => {
       const m = await ride(page, 'end');
       expect(m.trainBottom).toBeLessThanOrEqual(m.trackBottom + 1);
-      // It stays with the terminus, even when the footer pushes that off a phone screen.
-      const dot = await page.locator('.terminus .stop__marker').evaluate((el) => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el, '::before').top));
-      expect(Math.round(dot - m.trainBottom)).toBe(6);
+      expect(m.trainBottom).toBeGreaterThan(0);
     });
   });
 }
