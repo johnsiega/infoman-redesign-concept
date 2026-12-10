@@ -10,6 +10,7 @@ const chromiumOnly = /(a11y|weight|links|hosts)\.spec\.ts$/;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
+  workers: 2, // WebKit on Windows crashes with 8
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: live ?? local },

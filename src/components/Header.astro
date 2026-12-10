@@ -1,0 +1,17 @@
+---
+// Masthead plus the green sign bar (mockup: design/drafts/line-map/home.html). Styles live in global.css.
+import MobileNav from './MobileNav.astro';
+import { nav } from '../lib/nav';
+import { url } from '../lib/url';
+const here = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container masthead">
+    <a class="brand" href={url('/')}><img src={url('/assets/infoman-brand/logo3.png')} alt="Information Managers, Inc." width="180" height="36" /></a>
+    <p class="masthead__tag">Progress and QAD<br />software distributor</p>
+    <MobileNav />
+  </div>
+  <nav id="main-nav" class="sign" aria-label="Main">
+    <ul class="container">{nav.map((n) => <li><a href={url(n.path)} aria-current={here === url(n.path) ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+  </nav>
+</header>

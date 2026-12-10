@@ -1,5 +1,6 @@
 ---
 import ConceptBanner from '../components/ConceptBanner.astro';
+import Header from '../components/Header.astro';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/hanken-grotesk/wght.css';
 import '../styles/tokens.css';
@@ -20,7 +21,7 @@ const { title, description } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <ConceptBanner />
-    <slot name="header" />
+    <Header />
     <main id="main"><slot /></main>
     <slot name="footer" />
   </body>
