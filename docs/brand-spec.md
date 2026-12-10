@@ -1,7 +1,7 @@
 # Brand spec: Infoman redesign concept
 
 > This is an unofficial redesign concept. Everything here is taken from infomaninc.com as it was on 2026-12-10, observed passively and read-only.
-> Status: Design Read and tokens confirmed by John on 2026-12-10 (skill Checkpoint 1).
+> Status: Line Map journey, approved 2026-12-10, see `docs/superpowers/specs/2026-12-10-line-map-journey-design.md`
 
 ## 1. Redesign brief
 
@@ -57,43 +57,18 @@ Design Read:
 
 ## 4. Design Decisions (tokens)
 
-The tokens come from their own colours, and no style recipe is used. The skill's catalogue says not to impose a recipe when the client's own brand assets exist.
-
-| Role | Token | Value | Source and use | Contrast |
-|---|---|---|---|---|
-| Brand green | `--color-brand` | `#0ec20e` | Sampled from logo3.png. Used for stripes, rules and the footer accent, **never for text on white** | 2.40 on white (decorative only) · 5.70 on navy |
-| Green text | `--color-brand-text` | `#0b7d0b` | Brand green darkened for text and small labels | 5.31 on white |
-| Action blue | `--color-action` | `#005eb8` | Their card blue. Used for links, buttons and focus | 6.38 on white |
-| Action blue, hover | `--color-action-strong` | `#004a91` | | 8.79 on white |
-| Ink | `--color-ink` | `#1c2733` | Body and headings | 15.14 on white |
-| Muted ink | `--color-ink-muted` | `#4a5867` | Secondary text | 7.28 on white · 6.72 on ground |
-| Surface | `--color-surface` | `#ffffff` | Page | |
-| Ground | `--color-ground` | `#f3f6f9` | Alternate section band, which echoes their `#f7f7fa` | |
-| Navy band | `--color-navy` | `#0b2f4f` | Footer and contact band. Close to their link navy `#305874`, but deeper | White 13.69 · `#c9d6e3` 9.27 |
-| Rule | `--color-rule` | `#d5dde6` | Card borders and dividers | |
-
-The magenta `#ce0058` of their "News and events" label is dropped, because News and events are not in option A. This keeps the palette to two brand colours.
-
-**Typography**
-- **Noto Sans** is the successor to the Droid Sans they use today. It's self-hosted from `@fontsource-variable/noto-sans`, latin subset only, with weights 400–700 from one variable file. The fallback stack is `"Noto Sans", system-ui, "Segoe UI", Roboto, Arial, sans-serif`.
-- Its byte size is checked at install against the 500 KB budget. If the file is over 60 KB, the plan falls back to the system stack.
-- **Scale:** a 1.25 ratio from 16 px. The sizes are 13, 16, 20, 25, 31 and 39 px, and the hero `h1` is `clamp(31px, 5vw, 49px)`.
-- **Weights:** 400 for body text, 600 for card titles, and 700 for headings.
-- **Line height:** 1.6 for body text and 1.2 for headings.
-- **Measure:** text blocks are at most 68 characters wide.
-
-**Spacing:** a 4 px base, with the steps 4, 8, 12, 16, 24, 32, 48, 64 and 96. Sections are padded 64 px on desktop and 48 px on phones. The container is at most 72 rem wide, with a 16 px gutter on phones and 24 px on larger screens.
-
-**Radius:** small and sharp, to read as institutional. Cards are 4 px and buttons 4 px. There are no pills.
-
-**Shadow:** borders come first.
-- Level 0 has no shadow, only a 1 px `--color-rule` border.
-- Level 1 is `0 1px 2px rgb(11 47 79 / .08)`, used on cards when hovered.
-- Nothing goes above level 1.
-
-**Motion:** `150ms ease-out` on colour, underline and border changes only. The mobile menu opens instantly, with no slide. Everything is disabled under `prefers-reduced-motion: reduce`.
-
-**Focus:** a 3 px `--color-action` outline with a 2 px offset, on every interactive element.
+| | Decision |
+|---|---|
+| **Ink** | `--ink #111111`, `--ink-2 #5e5e5e` for secondary text, `--rule #e2e2e2`, `--line-ahead #cfcfcf`, white ground |
+| **Green** | `--green #0ec20e`. Carries **black text only** (7.86:1 with `#111`); it's never used as text colour on white (2.4:1). |
+| **Blue** | `--blue #005eb8` (6.38:1 on white), `--blue-strong #004a91` on hover. It's used for links, the SOLUTION block (white text), the station numbers and the blue sign headings. |
+| **Display face** | Archivo Variable at `font-stretch: 62%` and weight 900, uppercase, for the hero, page titles, the terminus title and station numbers. It comes from `@fontsource-variable/archivo/wdth.css` (latin wdth file 90,104 bytes). |
+| **Text face** | Hanken Grotesk Variable at weights 400–800, from `@fontsource-variable/hanken-grotesk/wght.css` (latin 34,704 bytes). |
+| **Fonts total** | About 125 KB. That's over the 120 KB line set in chat, but John confirmed keeping Archivo on 2026-12-10, because the hero depends on the width axis and the homepage stays well under 500 KB. Noto Sans is removed. |
+| **Scale** | Hero `clamp(2.75rem, 9vw, 7rem)/.86`. Page title `clamp(2.75rem, 8vw, 5.5rem)`. Sign headings `clamp(1.375rem, 3vw, 1.875rem)` at weight 800. Body 17 px. |
+| **Shape** | Square corners and no shadows. Rules are 1 px; section breaks are 6 px ink bars. |
+| **Motion** | The sign bar flips in (0.35 s, staggered). The hero words slam in with `steps(1)` and TOTAL and SOLUTION get a 0.18 s knock; the whole sequence is under 1.1 s. Everything is off under `prefers-reduced-motion`. |
+| **Dials** | Variance 6, motion 3, density 5, assets 5, brand fidelity 6 |
 
 ## 5. Homepage composition (for the v0)
 

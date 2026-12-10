@@ -1,196 +1,59 @@
 ---
-// v0 homepage (Phase 1, Task 6): layout and tokens for John's review.
-// Copy marked [ … ] is a placeholder for content collected in Phase 3. Everything else is from infomaninc.com.
-import '@fontsource-variable/noto-sans/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { url } from '../lib/url';
-
-const products = [
-  'Non-life Insurance',
-  'Cooperatives and Micro Finance',
-  'Local Government Unit',
-  'ERP for Manufacturing',
-  'Payroll Systems',
-  'RDBMS and Development',
-  'Data Connectivity',
-  'Human Resources Information Systems (HRIS)',
-];
-const services = ['Infoman Services', 'Consulting Services', 'Training Services', 'Customer Support'];
-const clients = [
-  'Pacific Union Insurance Company',
-  'Mercury Group of Companies',
-  'EasyCash Lending Company Inc.',
-  'City of San Fernando Pampanga',
-  'CafeFrance Group',
-  'Manila Bulletin',
-];
-const nav = [
-  { label: 'Home', path: '/' },
-  { label: 'Solutions', path: '/solutions' },
-  { label: 'Careers', path: '/careers' },
-  { label: 'Contact Us', path: '/contact' },
-];
 ---
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>v0 · Information Managers, Inc.</title>
+    <title>stub</title>
   </head>
   <body>
-    <a class="skip-link tap" href="#main">Skip to content</a>
-
+    <a class="skip-link" href="#main">Skip to content</a>
     <section class="concept-banner" aria-label="Concept notice">
       <p class="container">Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p>
     </section>
-
     <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="brand tap" href={url('/')}><img src={url('/assets/infoman-brand/logo3.png')} alt="Information Managers, Inc." width="180" height="36" /></a>
-        <button class="menu-toggle tap" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-        <nav id="main-nav" class="site-nav" aria-label="Main">
-          <ul>{nav.map((n) => <li><a class="tap" href={url(n.path)} aria-current={n.path === '/' ? 'page' : undefined}>{n.label}</a></li>)}</ul>
-        </nav>
+      <div class="container masthead">
+        <a class="brand" href={url('/')}><img src={url('/assets/infoman-brand/logo3.png')} alt="Information Managers, Inc." width="180" height="36" /></a>
+        <p class="masthead__tag">Progress and QAD<br />software distributor</p>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
       </div>
+      <nav id="main-nav" class="sign" aria-label="Main">
+        <ul class="container"><li><a href={url('/')} aria-current="page">Home</a></li></ul>
+      </nav>
     </header>
-
     <main id="main">
-      <section class="hero section" data-section="hero">
+      <section class="hero" data-section="hero">
         <div class="container hero__grid">
           <div>
-            <p class="eyebrow">Progress and QAD software distributor</p>
-            <h1>Information Managers, Inc.</h1>
+            <p class="kicker">Information Managers, Inc.</p>
+            <h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1>
+          </div>
+          <div>
             <p class="hero__lead">Infoman or Information Managers Inc., is the Philippines Progress and QAD Software Distributor.</p>
-            <p>For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
-            <div class="hero__actions">
-              <a class="btn btn--primary" href={url('/solutions')}>See our solutions</a>
-              <a class="btn btn--secondary" href={url('/contact')}>Contact sales</a>
-            </div>
+            <p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
+            <div class="actions"><a class="btn btn--primary" href="#offer">See our solutions</a><a class="btn btn--secondary" href="#contact-us">Contact sales</a></div>
           </div>
-          <aside class="hero__aside" aria-label="At a glance">
-            <p class="hero__aside-title">What Infoman provides</p>
-            <p>INFOMAN provides software applications, database, system development and integration tools as well as project services to help clients build, customize and deploy the right IT solutions.</p>
-          </aside>
         </div>
       </section>
-
-      <section class="section section--ground" data-section="products" aria-labelledby="offer">
-        <div class="container">
-          <p class="eyebrow">Solutions</p>
-          <h2 id="offer">What we offer?</h2>
-          <ul class="card-grid">
-            {products.map((title) => (
-              <li class="card">
-                <h3>{title}</h3>
-                <p class="placeholder">[one-line summary from their product page — Phase 3]</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" data-section="services" aria-labelledby="do">
-        <div class="container split">
-          <div>
-            <p class="eyebrow">Services</p>
-            <h2 id="do">What we do?</h2>
-          </div>
-          <ul class="service-list">
-            {services.map((s) => (
-              <li><h3>{s}</h3><p class="placeholder">[summary from their services page — Phase 3]</p></li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section class="section section--ground" data-section="clients" aria-labelledby="serve">
-        <div class="container split">
-          <div>
-            <p class="eyebrow">Clients</p>
-            <h2 id="serve">Who we serve?</h2>
-          </div>
-          <ul class="client-list">{clients.map((c) => <li>{c}</li>)}</ul>
-        </div>
-      </section>
-
-      <section class="section section--navy" data-section="contact" aria-labelledby="contact-us">
-        <div class="container split">
-          <div>
-            <p class="eyebrow">Sales team</p>
-            <h2 id="contact-us">Contact Us?</h2>
-            <p class="on-navy">To learn more about our products and services, please contact our Sales Team.</p>
-          </div>
-          <ul class="contact-list">
-            <li><span>Phone</span><a class="tap" href="tel:+63288431786">(632) 8 843-1786</a></li>
-            <li><span>Phone</span><a class="tap" href="tel:+63288436581">(632) 8 843-6581</a></li>
-            <li><span>Email</span><a class="tap" href="mailto:sales@infomaninc.com">sales@infomaninc.com</a></li>
-          </ul>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container site-footer__inner">
-        <img src={url('/assets/infoman-brand/logo3.png')} alt="" width="180" height="36" />
-        <p class="placeholder">[office address from their Contact page — Phase 2]</p>
-        <p>Content © Information Managers, Inc. Redesign concept by John Cedrick Siega. Official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p>
+      <div class="container" style="padding-block: 3rem">
+        <p class="placeholder" style="min-height: 8rem">[the line: 8 stations, interchange, clients, terminus (Task 13)]</p>
       </div>
-    </footer>
+    </main>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const nav = document.getElementById('main-nav')!;
+      const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
+      });
+    </script>
   </body>
 </html>
-
-<style>
-  .concept-banner { background: var(--color-navy); color: var(--color-navy-text); font-size: var(--text-sm); }
-  .concept-banner p { margin: 0; max-width: none; padding-block: var(--space-2); }
-  .concept-banner a { color: #fff; }
-
-  .site-header { border-bottom: var(--stripe) solid var(--color-brand); background: var(--color-surface); }
-  .site-header__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: var(--space-3); }
-  .menu-toggle { padding: 0 var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); font: inherit; font-weight: 600; }
-  .site-nav ul { display: flex; gap: var(--space-2); }
-  .site-nav a { padding-inline: var(--space-3); color: var(--color-ink); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
-  .site-nav a:hover { color: var(--color-action); }
-  .site-nav a[aria-current='page'] { border-bottom-color: var(--color-brand); }
-  @media (max-width: 47.99em) {
-    .site-nav { flex-basis: 100%; }
-    .site-nav:not(.is-open) { display: none; }
-    .site-nav ul { flex-direction: column; padding-top: var(--space-2); }
-  }
-  @media (min-width: 48em) { .menu-toggle { display: none; } }
-
-  .hero__grid { display: grid; gap: var(--space-8); }
-  .hero__lead { font-size: var(--text-lg); color: var(--color-ink); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
-  .hero__aside { border-left: var(--stripe) solid var(--color-brand); padding-left: var(--space-6); color: var(--color-ink-muted); align-self: end; }
-  .hero__aside-title { font-weight: 700; color: var(--color-ink); margin-bottom: var(--space-2); }
-  @media (min-width: 64em) { .hero__grid { grid-template-columns: 7fr 4fr; gap: var(--space-16); } }
-
-  .card-grid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; margin-top: var(--space-8); }
-  @media (min-width: 40em) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 64em) { .card-grid { grid-template-columns: repeat(4, 1fr); } }
-  .card { background: var(--color-surface); border: 1px solid var(--color-rule); border-top: var(--stripe) solid var(--color-action); border-radius: var(--radius); padding: var(--space-6); transition: box-shadow var(--ease); }
-  .card:hover { box-shadow: var(--shadow-1); }
-  .card h3 { font-size: var(--text-base); }
-  .card p { margin: 0; }
-
-  .split { display: grid; gap: var(--space-8); }
-  @media (min-width: 64em) { .split { grid-template-columns: 4fr 7fr; gap: var(--space-16); } }
-  .service-list { display: grid; gap: var(--space-6); }
-  @media (min-width: 40em) { .service-list { grid-template-columns: repeat(2, 1fr); } }
-  .service-list li { border-top: 1px solid var(--color-rule); padding-top: var(--space-4); }
-  .client-list { display: grid; gap: 0; }
-  @media (min-width: 40em) { .client-list { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-8); } }
-  .client-list li { border-bottom: 1px solid var(--color-rule); padding-block: var(--space-3); font-weight: 600; }
-
-  .on-navy { color: var(--color-navy-text); }
-  .contact-list li { display: grid; grid-template-columns: 5rem 1fr; align-items: center; border-bottom: 1px solid rgb(255 255 255 / 0.15); }
-  .contact-list span { color: var(--color-navy-text); font-size: var(--text-sm); }
-  .contact-list a { font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
-  .contact-list a:hover { text-decoration: underline; }
-
-  .site-footer { border-top: var(--stripe) solid var(--color-brand); padding-block: var(--space-8); font-size: var(--text-sm); color: var(--color-ink-muted); }
-  .site-footer__inner { display: grid; gap: var(--space-4); }
-  .site-footer p { margin: 0; }
-</style>
