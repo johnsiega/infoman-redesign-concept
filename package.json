@@ -1,0 +1,22 @@
+{
+  "name": "infoman-redesign-concept",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "check:private": "node -e \"const o=require('child_process').execSync('git ls-files docs/private').toString();if(o){console.error('docs/private is tracked:\\n'+o);process.exit(1)}\""
+  },
+  "dependencies": {
+    "astro": "^7.3.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# Private: findings for Infoman and the raw crawl (has staff email addresses). Never commit.
+docs/private/
+# Playwright output
+test-results/
+playwright-report/
+.playwright-mcp/
