@@ -1,59 +1,22 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/hanken-grotesk/wght.css';
-import '../styles/tokens.css';
-import '../styles/global.css';
-import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import { siteInfo } from '../content';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
-    <title>stub</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <section class="concept-banner" aria-label="Concept notice">
-      <p class="container">Unofficial redesign concept by John Cedrick Siega. Not affiliated with or endorsed by Information Managers, Inc. Visit the official site: <a href="https://www.infomaninc.com">infomaninc.com</a></p>
-    </section>
-    <header class="site-header">
-      <div class="container masthead">
-        <a class="brand" href={url('/')}><img src={url('/assets/infoman-brand/logo3.png')} alt="Information Managers, Inc." width="180" height="36" /></a>
-        <p class="masthead__tag">Progress and QAD<br />software distributor</p>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<Base title="Information Managers, Inc." description={siteInfo.description}>
+  <section class="hero" data-section="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="kicker">Information Managers, Inc.</p>
+        <h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1>
       </div>
-      <nav id="main-nav" class="sign" aria-label="Main">
-        <ul class="container"><li><a href={url('/')} aria-current="page">Home</a></li></ul>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="hero" data-section="hero">
-        <div class="container hero__grid">
-          <div>
-            <p class="kicker">Information Managers, Inc.</p>
-            <h1 class="cover"><span>Your</span> <span class="block block--green">Total</span> <span class="block block--blue">Solution</span> <span>Provider.</span></h1>
-          </div>
-          <div>
-            <p class="hero__lead">Infoman or Information Managers Inc., is the Philippines Progress and QAD Software Distributor.</p>
-            <p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
-            <div class="actions"><a class="btn btn--primary" href="#offer">See our solutions</a><a class="btn btn--secondary" href="#contact-us">Contact sales</a></div>
-          </div>
-        </div>
-      </section>
-      <div class="container" style="padding-block: 3rem">
-        <p class="placeholder" style="min-height: 8rem">[the line: 8 stations, interchange, clients, terminus (Task 13)]</p>
+      <div>
+        <p class="hero__lead">Infoman or Information Managers Inc., is the Philippines Progress and QAD Software Distributor.</p>
+        <p class="hero__body">For more than 25 years, INFOMAN has established a strong track record in serving the automation needs of more than 200 clients in the Philippines, including those in banking, insurance, retail, manufacturing, distribution, construction, education and government.</p>
+        <div class="actions"><a class="btn btn--primary" href="#offer">See our solutions</a><a class="btn btn--secondary" href="#contact-us">Contact sales</a></div>
       </div>
-    </main>
-    <script>
-      const btn = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
-      const nav = document.getElementById('main-nav')!;
-      const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); };
-      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); }
-      });
-    </script>
-  </body>
-</html>
+    </div>
+  </section>
+  <div class="container" style="padding-block: 3rem">
+    <p class="placeholder" style="min-height: 8rem">[the line: 8 stations, interchange, clients, terminus (Task 13)]</p>
+  </div>
+</Base>
