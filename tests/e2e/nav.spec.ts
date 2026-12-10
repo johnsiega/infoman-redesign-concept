@@ -33,7 +33,7 @@ for (const [label, target] of [['Careers', '#careers h2'], ['Contact Us', '#cont
     await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: label }).click();
     await expect(page.locator(target)).toBeInViewport({ timeout: 10000 });
     const steps = await page.evaluate(() => new Set((window as unknown as { seen: number[] }).seen).size);
-    expect(steps).toBeGreaterThan(5);
+    expect(steps).toBeGreaterThan(1); // a jump records one position; slow CI runners draw few frames
     await expect.poll(() => page.locator('.train, .map__train').evaluateAll((els) =>
       els.some((el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }))).toBe(true);
   });

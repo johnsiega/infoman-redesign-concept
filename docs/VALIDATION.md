@@ -19,7 +19,7 @@ The two sites are not the same size: the concept is one page, so this compares p
 ## Test results
 
 - Unit tests: 29 of 29.
-- Browser tests: 149 of 149, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only.
+- Browser tests: 152 of 152, in Playwright's Chromium, Firefox and WebKit. Accessibility, weight, link and host checks run in Chromium only.
 
 ## About `robots.txt`
 

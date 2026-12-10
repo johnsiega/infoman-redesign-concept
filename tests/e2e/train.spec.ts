@@ -110,8 +110,14 @@ for (const viewport of VIEWPORTS) {
 test('animates under reduced motion too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('');
-  await expect(card(page, 7)).toHaveCSS('opacity', '0');
+  await toStop(page, 7);
   await expect(card(page, 7)).not.toHaveCSS('transition-duration', '0s');
+});
+
+// A transition on the hidden state would visibly fade every block out as the page loads.
+test('hides unreached stations at once, without a fade-out', async ({ page }) => {
+  await page.goto('');
+  await expect(card(page, 7)).toHaveCSS('transition-duration', '0s');
 });
 
 test.describe('without JavaScript', () => {

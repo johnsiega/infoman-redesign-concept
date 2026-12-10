@@ -12,6 +12,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2, // WebKit on Windows crashes with 8
   forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0, // WebKit sometimes crashes; a test that fails three times is a real failure
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: live ?? local },
   projects: [

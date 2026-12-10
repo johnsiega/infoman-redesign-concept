@@ -106,7 +106,8 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
 [data-section="careers"] li { font-weight: 600; padding-block: .15rem; }
 
 /* Arrival: the block slides in from its side when the train reaches its dot. */
-.is-live .card { opacity: 0; transform: translateX(120px); transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1); }
+.is-live .card { opacity: 0; transform: translateX(120px); }
+.is-live .on .card { transition: opacity .7s ease-out, transform .7s cubic-bezier(.23, 1, .32, 1); }
 .is-live .on .card, .is-live .card:focus-within { opacity: 1; transform: none; }
 .here .station__icon { animation: pop .6s .3s; }
 @keyframes pop { 40% { transform: scale(1.25) rotate(-6deg); } }
