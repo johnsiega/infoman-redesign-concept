@@ -1,0 +1,30 @@
+---
+// Ported from design/drafts/line-map/contact.html. The intro is word for word from contactus.php.
+import Base from '../layouts/Base.astro';
+import { siteInfo } from '../content';
+import { tel } from '../lib/tel';
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(siteInfo.address);
+---
+<Base title="Contact Us | Information Managers, Inc." description={siteInfo.description}>
+  <section class="page-head">
+    <div class="container">
+      <p class="kicker">Information Managers, Inc.</p>
+      <h1 class="page-title"><span class="block--green">Contact Us</span></h1>
+      <p>Thank you for visiting the Information Managers, Inc. website. For all product inquiries or to learn more about INFOMAN solutions, email us at <a href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></p>
+    </div>
+  </section>
+  <div class="container page-body contact-grid">
+    <section class="contact-card" aria-labelledby="office">
+      <h2 id="office">{siteInfo.company}</h2>
+      <address>{siteInfo.address}</address>
+      <a class="btn btn--secondary" href={maps}>Open in Google Maps</a>
+    </section>
+    <section class="contact-card" aria-labelledby="sales">
+      <h2 id="sales">Sales Team</h2>
+      <ul>
+        {siteInfo.phones.map((p) => <li><a class="tap" href={tel(p)}>{p}</a></li>)}
+        <li><a class="tap" href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

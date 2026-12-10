@@ -51,6 +51,7 @@ import { url } from '../lib/url';
           {siteInfo.phones.map((p) => <><dt>Phone</dt><dd><a class="tap" href={tel(p)}>{p}</a></dd></>)}
           <dt>Email</dt><dd><a class="tap" href={`mailto:${siteInfo.salesEmail}`}>{siteInfo.salesEmail}</a></dd>
         </dl>
+        <a class="btn btn--green" href={url('/contact/')}>Contact sales</a>
       </section>
     </div>
   </div>

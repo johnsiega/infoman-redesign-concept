@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const ORDER = ['sureway', 'slm', 'rptas', 'erp-supply-chain', 'hrdesk', 'progress', 'data-direct', 'flexhr'];
 // Hand-copied from their homepage on 2026-12-10, deliberately not imported from the JSON.
+const ADDRESS_START = 'Suite 704 State Condominium 1';
 const EXPECTED_CLIENTS = [
   'Pacific Union Insurance Company',
   'Mercury Group of Companies',
@@ -47,6 +48,9 @@ test.describe('Home', () => {
     const terminus = page.locator('[data-section="contact"]');
     await expect(terminus.locator('a[href^="tel:"]')).toHaveCount(2);
     await expect(terminus.locator('a[href="mailto:sales@infomaninc.com"]')).toBeVisible();
+  });
+  test('the terminus button goes to the Contact page', async ({ page }) => {
+    await expect(page.locator('[data-section="contact"]').getByRole('link', { name: 'Contact sales' })).toHaveAttribute('href', /\/contact\/$/);
   });
   test('hero buttons jump to the line and the terminus', async ({ page }) => {
     await expect(page.locator('#offer')).toHaveCount(1);
@@ -98,5 +102,20 @@ test.describe('Careers', () => {
   });
   test('shows the apply address from their careers page', async ({ page }) => {
     await expect(page.locator('main a[href="mailto:admin@infomaninc.com"]')).toBeVisible();
+  });
+});
+
+test.describe('Contact', () => {
+  test.beforeEach(async ({ page }) => { await page.goto('contact/'); });
+  test('shows the address, both phone numbers and the sales email', async ({ page }) => {
+    const main = page.getByRole('main');
+    await expect(main).toContainText(ADDRESS_START);
+    await expect(main.locator('a[href^="tel:"]')).toHaveCount(2);
+    await expect(main.locator('a[href="mailto:sales@infomaninc.com"]').first()).toBeVisible(); // the page head and the Sales card both link it
+  });
+  test('links to the office in Google Maps instead of embedding a map', async ({ page }) => {
+    await expect(page.getByRole('link', { name: /Google Maps/ }))
+      .toHaveAttribute('href', /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
+    await expect(page.locator('iframe')).toHaveCount(0);
   });
 });
