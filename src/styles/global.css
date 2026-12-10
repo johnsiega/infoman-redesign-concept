@@ -1,0 +1,57 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: var(--leading-tight); margin: 0 0 var(--space-4); }
+h1 { font-size: var(--text-hero); font-weight: 700; }
+h2 { font-size: var(--text-2xl); font-weight: 700; }
+h3 { font-size: var(--text-lg); font-weight: 600; }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+ul { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--color-action); text-underline-offset: 0.2em; transition: color var(--ease); }
+a:hover { color: var(--color-action-strong); }
+:focus-visible { outline: 3px solid var(--color-action); outline-offset: 2px; }
+
+/* Standalone controls meet the 44 px tap target; links inside running text are exempt. */
+.tap { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section-pad); }
+.section--ground { background: var(--color-ground); }
+.section--navy { background: var(--color-navy); color: #fff; }
+.section--navy a { color: #fff; }
+
+.eyebrow { font-size: var(--text-sm); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-brand-text); margin-bottom: var(--space-2); }
+.section--navy .eyebrow { color: var(--color-brand); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--tap); padding: 0 var(--space-6);
+  border: 2px solid var(--color-action); border-radius: var(--radius);
+  font-weight: 600; text-decoration: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.btn--primary { background: var(--color-action); color: #fff; }
+.btn--primary:hover { background: var(--color-action-strong); border-color: var(--color-action-strong); color: #fff; }
+.btn--secondary { background: transparent; color: var(--color-action); }
+.btn--secondary:hover { background: var(--color-ground); }
+
+.skip-link { position: absolute; left: var(--space-2); top: -100px; z-index: 10; background: var(--color-surface); padding: var(--space-3) var(--space-4); }
+.skip-link:focus { top: var(--space-2); }
+
+.placeholder {
+  border: 1px dashed var(--color-ink-muted); border-radius: var(--radius);
+  color: var(--color-ink-muted); font-size: var(--text-sm); padding: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

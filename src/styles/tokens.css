@@ -1,0 +1,56 @@
+/* Design tokens. Values and their sources: docs/brand-spec.md §4. */
+:root {
+  /* Colour */
+  --color-brand: #0ec20e;        /* logo green: stripes and rules only, never text on white */
+  --color-brand-text: #0b7d0b;
+  --color-action: #005eb8;
+  --color-action-strong: #004a91;
+  --color-ink: #1c2733;
+  --color-ink-muted: #4a5867;
+  --color-surface: #ffffff;
+  --color-ground: #f3f6f9;
+  --color-navy: #0b2f4f;
+  --color-navy-text: #c9d6e3;
+  --color-rule: #d5dde6;
+
+  /* Type */
+  --font-sans: 'Noto Sans Variable', 'Noto Sans', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-base: 1rem;     /* 16 */
+  --text-lg: 1.25rem;    /* 20 */
+  --text-xl: 1.5625rem;  /* 25 */
+  --text-2xl: 1.9375rem; /* 31 */
+  --text-3xl: 2.4375rem; /* 39 */
+  --text-hero: clamp(1.9375rem, 5vw, 3.0625rem);
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+  --measure: 68ch;
+
+  /* Space (4 px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --container: 72rem;
+  --gutter: var(--space-4);
+  --section-pad: var(--space-12);
+
+  /* Shape, depth, motion */
+  --radius: 4px;
+  --stripe: 4px;
+  --shadow-1: 0 1px 2px rgb(11 47 79 / 0.08);
+  --ease: 150ms ease-out;
+  --tap: 44px;
+}
+
+@media (min-width: 48em) {
+  :root {
+    --gutter: var(--space-6);
+    --section-pad: var(--space-16);
+  }
+}
