@@ -4,7 +4,7 @@
 
 A concept and portfolio piece: one page that redesigns infomaninc.com as a "Line Map" journey. A train runs down the line past the solutions, services, clients and careers, and ends on a map of the office. Names, copy and the logo belong to Information Managers, Inc.
 
-- Live URL (once deployed): <https://johnsiega.github.io/infoman-redesign-concept/>
+- Live URL: <https://johnsiega.github.io/infoman-redesign-concept/>
 - Official site: <https://www.infomaninc.com>
 
 ## Running it

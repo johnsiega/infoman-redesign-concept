@@ -1,6 +1,6 @@
 # Validation
 
-Measured on 2026-12-11 against a local `astro preview` at the base path. The live URL has not been checked yet.
+Measured on 2026-12-11 against a local `astro preview` at the base path. The live URL was then loaded in Chromium, Firefox and WebKit: title, noindex, banner and the Contact Us scroll worked, with no console errors or failed requests.
 
 ## Before and after
 
