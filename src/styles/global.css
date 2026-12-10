@@ -81,9 +81,9 @@ p { text-wrap: pretty; max-width: 62ch; }
 .track::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: var(--line-w); margin-left: calc(var(--line-w) / -2); background: var(--line-ahead); }
 .track::after { content: ''; position: absolute; left: 50%; bottom: 0; width: calc(var(--dot) * 1.6); height: 8px; margin-left: calc(var(--dot) * -.8); background: var(--ink); z-index: 3; } /* buffer stop */
 /* The trail: a zero-height sticky marker with a long green bar above it. It rides with the train. */
-.trail { height: 0; z-index: 1; } /* Task 14: sticky */
+.trail { position: sticky; top: 50vh; height: 0; z-index: 1; }
 .trail::before { content: ''; position: absolute; left: 50%; bottom: 0; width: var(--line-w); margin-left: calc(var(--line-w) / -2); height: 400vh; background: var(--green); }
-.train { /* Task 14: sticky */ width: var(--train); height: var(--train); margin-inline: auto; z-index: 3; }
+.train { position: sticky; top: calc(50vh - var(--train) / 2); width: var(--train); height: var(--train); margin-inline: auto; z-index: 3; }
 .train img, .train .placeholder { width: 100%; height: 100%; }
 .journey--static .trail, .journey--static .train { display: none; }
 .journey--static .track::before { background: var(--green); }
