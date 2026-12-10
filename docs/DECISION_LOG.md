@@ -26,3 +26,46 @@
 - **Decision:** build and deploy option A on December 10, and add option C's pages to the same site afterwards.
 - **Why:** C was estimated at more than a day of work. A is a complete deliverable on its own.
 - **Decided by:** John.
+
+## 2026-12-10: Line Map journey design
+
+- **Decision:** build the approved Line Map direction: see `docs/superpowers/specs/2026-12-10-line-map-journey-design.md` and the mockup in `design/drafts/line-map/`.
+- **Decided by:** John.
+
+## 2026-12-10: Content is a plain zod module
+
+- **Decision:** parse the JSON in `src/content/index.ts` instead of using Astro's `content.config.ts`.
+- **Why:** a plain module still fails the build on bad content, and Vitest can import it.
+
+## 2026-12-10: Repo name and base path
+
+- **Decision:** `johnsiega/infoman-redesign-concept`, base path `/infoman-redesign-concept/`, set once in `repo.config.mjs`.
+
+## 2026-12-10: CSS-only sticky train
+
+- **Decision:** the train uses `position: sticky` and `overflow: clip`, with no scroll-linked animation or script.
+- **Why:** it behaves the same in Chromium, Firefox and WebKit.
+
+## 2026-12-10: Keep Archivo, about 125 KB of fonts
+
+- **Decision:** accept fonts slightly over the 120 KB line.
+- **Why:** the hero depends on Archivo's width axis, and the homepage is well under budget.
+- **Decided by:** John.
+
+## 2026-12-10: Test setup
+
+- Accessibility, weight, link and host tests run in Chromium only, because their results don't depend on the engine.
+- Playwright uses 2 workers: with 8, WebKit on Windows crashed with an out-of-memory error.
+- Task 6 got a small unit test for fonts and the hero heading, which the plan didn't have.
+- The plan expected the console spec to report a 404 for an unfollowed link. It can't; the links spec covers that.
+
+## 2026-12-10: Concept art is hand-written SVG
+
+- **Decision:** AI-generated SVG pictograms and train in `public/assets/concept-art/`, instead of Blueprint Studio images.
+- **Why:** the Blueprint Studio account had no credits.
+- **Decided by:** John.
+
+## 2026-12-10: Red train
+
+- **Decision:** the train is red, a two-car top-down design, an exception to the black and green palette.
+- **Decided by:** John.
