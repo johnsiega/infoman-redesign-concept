@@ -94,7 +94,7 @@ All 11 dots sit at the track centre (x 69). There's no sideways scroll at 375 px
 | **Blue** | `--blue #005eb8` (6.38:1 on white), `--blue-strong #004a91` on hover. It's used for links, the SOLUTION block (white text), the station numbers and the blue sign headings. |
 | **Display face** | Archivo Variable at `font-stretch: 62%` and weight 900, uppercase, for the hero, page titles, the terminus title and station numbers. It comes from `@fontsource-variable/archivo/wdth.css` (latin wdth file 90,104 bytes). |
 | **Text face** | Hanken Grotesk Variable at weights 400–800, from `@fontsource-variable/hanken-grotesk/wght.css` (latin 34,704 bytes). |
-| **Fonts total** | About 125 KB. That's over the 120 KB line set in chat, but it was kept because the hero depends on the width axis and the homepage stays well under 500 KB. Noto Sans is removed. |
+| **Fonts total** | About 125 KB. That's over the 120 KB line set in chat, but John confirmed keeping Archivo on 2026-12-10, because the hero depends on the width axis and the homepage stays well under 500 KB. Noto Sans is removed. |
 | **Scale** | Hero `clamp(2.75rem, 9vw, 7rem)/.86`. Page title `clamp(2.75rem, 8vw, 5.5rem)`. Sign headings `clamp(1.375rem, 3vw, 1.875rem)` at weight 800. Body 17 px. |
 | **Shape** | Square corners and no shadows. Rules are 1 px; section breaks are 6 px ink bars. |
 | **Motion** | The sign bar flips in (0.35 s, staggered). The hero words slam in with `steps(1)` and TOTAL and SOLUTION get a 0.18 s knock; the whole sequence is under 1.1 s. Everything is off under `prefers-reduced-motion`. |

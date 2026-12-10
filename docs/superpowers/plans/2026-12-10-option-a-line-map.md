@@ -123,7 +123,7 @@ Copied from `docs/DEVELOPMENT_PROCESS.md` §2, §4 and §7, and from John's inst
 - **robots.txt doesn't protect a project site.** Crawlers only read `robots.txt` at the host root (`johnsiega.github.io/robots.txt`), so `/<repo>/robots.txt` is ignored. We still ship and test it because it's on the never-cut list. The guard that actually works is `noindex, nofollow`, and the README and `VALIDATION.md` must not overclaim `robots.txt`.
 - **Content is loaded from a plain module.** It's parsed by `src/content/index.ts` with zod, not Astro's `content.config.ts`. A plain module still fails the build on bad content, and Vitest can import it. This gets logged in `DECISION_LOG.md` (Task 20).
 - **Repo:** `johnsiega/infoman-redesign-concept`, with base path `/infoman-redesign-concept/`, set once in `repo.config.mjs`.
-- **Fonts are about 125 KB** (Archivo wdth latin 90,104 bytes, Hanken latin 34,704 bytes). That's a little over the 120 KB line set in chat, but kept because the hero depends on the width axis (spec §4). The homepage budget still has plenty of room.
+- **Fonts are about 125 KB** (Archivo wdth latin 90,104 bytes, Hanken latin 34,704 bytes). That's a little over the 120 KB line set in chat, but John confirmed keeping Archivo on 2026-12-10, because the hero depends on the width axis (spec §4). Don't swap it. The homepage budget still has plenty of room.
 
 ## File Map
 
