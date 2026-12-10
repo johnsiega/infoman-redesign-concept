@@ -89,6 +89,8 @@ p { text-wrap: pretty; max-width: 62ch; }
 .journey--static .track::before { background: var(--green); }
 
 .stop { padding-block: 0 3rem; }
+/* Home doubles as the Solutions page, so this label is page-title sized. */
+[data-section="products"] .kicker { font: 900 clamp(2.5rem, 7vw, 4.5rem)/1 var(--font-display); font-stretch: 62%; letter-spacing: -.01em; color: var(--ink); padding-top: 2rem; margin-bottom: .75rem; }
 .sign-heading { display: block; padding: .6rem 1rem; font: 800 clamp(1.375rem, 3vw, 1.875rem)/1.15 var(--font-sans); letter-spacing: -.01em; }
 .sign-heading--green { background: var(--green); color: var(--ink); }
 .sign-heading--blue { background: var(--blue); color: #fff; }
