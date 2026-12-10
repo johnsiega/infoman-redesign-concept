@@ -31,6 +31,27 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 
     test.use({ viewport });
     test.beforeEach(async ({ page }) => { await page.goto(''); });
 
+    test('is a red train lying along the line', async ({ page }) => {
+      const m = await page.locator('.train img').evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = 36; c.height = 104;
+        const x = c.getContext('2d')!;
+        x.drawImage(img, 0, 0, 36, 104);
+        const d = x.getImageData(0, 0, 36, 104).data;
+        let red = 0, painted = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 200) continue;
+          painted++;
+          if (d[i] > 150 && d[i + 1] < 90 && d[i + 2] < 100) red++;
+        }
+        const r = img.getBoundingClientRect();
+        return { redShare: red / painted, tallness: r.height / r.width };
+      });
+      expect(m.redShare).toBeGreaterThan(0.4);
+      expect(m.tallness).toBeGreaterThan(2);
+    });
+
     test('waits at the start of the line with no green behind it', async ({ page }) => {
       const m = await ride(page, 'start');
       expect(m.green).toBeLessThanOrEqual(1);

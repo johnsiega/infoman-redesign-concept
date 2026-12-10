@@ -1,11 +1,12 @@
 ---
 // One stop on the line. Used by Home and Solutions.
 import type { Product } from '../content/schemas';
+import { url } from '../lib/url';
 interface Props { product: Product; n: number }
 const { product: p, n } = Astro.props;
 ---
 <li class="station" data-product={p.slug}>
-  <div class="station__icon placeholder" aria-hidden="true">[art]</div>
+  <img class="station__icon" src={url(`/assets/concept-art/${p.slug}.svg`)} alt="" width="72" height="72" loading="lazy" />
   <span class="station__num">{String(n).padStart(2, '0')}</span>
   <h3>{p.title}</h3>
   <p class="station__product">{p.productName}</p>

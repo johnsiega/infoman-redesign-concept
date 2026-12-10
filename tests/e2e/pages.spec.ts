@@ -52,4 +52,16 @@ test.describe('Home', () => {
     await expect(page.locator('#offer')).toHaveCount(1);
     await expect(page.locator('#contact-us')).toHaveCount(1);
   });
+  test('every station shows its pictogram, decorative and loaded from concept-art', async ({ page }) => {
+    // Hand-drawn SVG can be served with a 200 and still fail to render, so check it decodes too.
+    const shows = async (selector: string, file: string) => {
+      const img = page.locator(selector);
+      await expect(img).toHaveAttribute('alt', '');
+      await expect(img).toHaveAttribute('src', new RegExp(`/assets/concept-art/${file}\\.svg$`));
+      await img.scrollIntoViewIfNeeded(); // station images are lazy
+      await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+    };
+    for (const slug of ORDER) await shows(`[data-product="${slug}"] img`, slug);
+    await shows('.train img', 'train');
+  });
 });

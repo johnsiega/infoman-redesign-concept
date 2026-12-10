@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Station from '../components/Station.astro';
 import { siteInfo, products, services, clients } from '../content';
 import { tel } from '../lib/tel';
+import { url } from '../lib/url';
 ---
 <Base title="Information Managers, Inc." description={siteInfo.description}>
   <section class="hero" data-section="hero">
@@ -22,7 +23,7 @@ import { tel } from '../lib/tel';
   <div class="journey">
     <div class="track" aria-hidden="true">
       <div class="trail"></div>
-      <div class="train"><div class="placeholder">[train]</div></div>
+      <div class="train"><img src={url('/assets/concept-art/train.svg')} alt="" width="36" height="104" /></div>
     </div>
     <div class="stops">
       <section class="stop" data-section="products" aria-labelledby="offer">

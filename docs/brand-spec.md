@@ -104,3 +104,23 @@ Design Read:
 | Products | https://www.infomaninc.com/products/sureway.php, https://www.infomaninc.com/products/slm.php, https://www.infomaninc.com/products/rptas.php, https://www.infomaninc.com/products/erp_supply_chain.php, https://www.infomaninc.com/products/hrdesk.php, https://www.infomaninc.com/products/progress.php, https://www.infomaninc.com/products/data_direct.php, https://www.infomaninc.com/products/flexhr.php | Product summaries |
 | Services | https://www.infomaninc.com/services.php | The 4 services |
 | Careers | https://www.infomaninc.com/careers.php | Job titles and the apply address |
+
+## 8. Concept art
+
+AI-generated concept illustration, hand-written as SVG by Claude (Claude Sonnet 5.5) on 2026-12-10, with no image prompt. Not an Infoman asset.
+This replaces the Blueprint Studio images in design spec §5, which were skipped because the account had no credits.
+Style: flat transit-signage pictograms, black `#111` with one green `#0ec20e` accent and white cut-outs, transparent background, square.
+
+| File | Subject | Bytes |
+|---|---|---|
+| `public/assets/concept-art/sureway.svg` | shield | 240 |
+| `public/assets/concept-art/slm.svg` | coins over an open hand | 317 |
+| `public/assets/concept-art/rptas.svg` | town hall with columns and a flag | 266 |
+| `public/assets/concept-art/erp-supply-chain.svg` | factory with a sawtooth roof and chimney | 237 |
+| `public/assets/concept-art/hrdesk.svg` | payslip with a peso sign | 279 |
+| `public/assets/concept-art/progress.svg` | database cylinder | 295 |
+| `public/assets/concept-art/data-direct.svg` | two plugs with data sparks | 272 |
+| `public/assets/concept-art/flexhr.svg` | employee ID card | 372 |
+| `public/assets/concept-art/train.svg` | red two-car train seen from above, nose pointing down the line | 1757 |
+
+The train is red (`#d62f3a`, white keyline) at John's request, an exception to the black and green palette.
