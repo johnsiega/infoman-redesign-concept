@@ -93,7 +93,8 @@ body { overflow-x: clip; } /* never `hidden`: that breaks position: sticky */
 .card h2, .card h3 { text-wrap: balance; }
 .card p { margin-block: .5rem; }
 .card h3 { font: 800 1.5rem/1.15 var(--font-sans); letter-spacing: -.01em; margin: .75rem 0 .25rem; }
-.station__logo { height: 72px; width: auto; max-width: min(100%, 240px); object-fit: contain; object-position: left; margin-bottom: .75rem; }
+.station__logo { height: 72px; width: auto; max-width: min(100%, 240px); object-fit: contain; object-position: left; min-width: 0; }
+.station__head { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; }
 .station__num { font: 900 3rem/1 var(--font-display); font-stretch: 62%; color: var(--blue); }
 .station__product { font: 700 .8125rem/1.3 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .station__details { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
